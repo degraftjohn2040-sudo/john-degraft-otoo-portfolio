@@ -3,526 +3,177 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d16">
-  <meta name="description" content="John Degraft Otoo is a Computer Science and IT student at the University of Cape Coast, Ghana, building thoughtful software, AI-powered learning experiences and useful digital products.">
+  <meta name="theme-color" content="#101715">
+  <meta name="description" content="John Degraft Otoo is a Computer Science and IT student, software builder and founder in Cape Coast, Ghana, creating products across AI, education, community and digital systems.">
   <meta name="author" content="John Degraft Otoo">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="John Degraft Otoo — Software, AI & Product Building">
-  <meta property="og:description" content="A personal portfolio exploring software engineering, AI, EdTech and community-centred digital products.">
-  <meta property="og:url" content="https://john-degraft-otoo-portfolio-q8yq.vercel.app/">
-  <title>John Degraft Otoo — Software, AI & Product Building</title>
+  <meta property="og:title" content="John Degraft Otoo — Building with purpose">
+  <meta property="og:description" content="Software, AI, education and digital products. Cape Coast, Ghana. Expected graduation 2028.">
+  <meta property="og:image" content="/assets/john-degraft-formal.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>John Degraft Otoo — Building with purpose</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg:#080d16;--bg-soft:#0d1521;--panel:#111c29;--paper:#f3f0e9;--paper-2:#e8e3d9;
-      --ink:#121923;--white:#f7f5ef;--muted:#a1acb8;--muted-dark:#66717c;--line:rgba(255,255,255,.12);
-      --line-dark:rgba(18,25,35,.15);--copper:#d38c61;--gold:#f0c39b;--mint:#c5f36c;
-      --sans:'Manrope',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif;--mono:'DM Mono',monospace;
-      --max:1200px;--ease:cubic-bezier(.2,.75,.25,1)
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:86px}
-    body{margin:0;background:var(--bg);color:var(--white);font-family:var(--sans);overflow-x:hidden}
-    body.menu-open{overflow:hidden}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    ::selection{background:var(--mint);color:var(--bg)}
-    .skip-link{position:fixed;z-index:1000;top:10px;left:10px;padding:12px 16px;background:var(--mint);color:var(--bg);transform:translateY(-150%)}
-    .skip-link:focus{transform:translateY(0)}
-    :focus-visible{outline:2px solid var(--mint);outline-offset:4px}
-    .shell{width:min(var(--max),calc(100% - 52px));margin-inline:auto}
-    .mono{font-family:var(--mono)}
-    .eyebrow{display:inline-flex;align-items:center;gap:11px;color:var(--copper);font:500 10px var(--mono);letter-spacing:.17em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
-    .section{padding:112px 0;position:relative}
-    .section-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
-    .section-head h2,.section-title{font-size:clamp(36px,5.5vw,68px);line-height:1.04;letter-spacing:-.065em;margin:16px 0 0;font-weight:700}
-    .section-head h2 em,.section-title em{font-family:var(--serif);font-weight:600;color:var(--copper)}
-    .section-note{max-width:310px;color:var(--muted);font-size:12px;line-height:1.9;margin:0 0 4px}
-    .light-section{background:var(--paper);color:var(--ink)}
-    .light-section .eyebrow{color:#a75e38}
-    .light-section .section-head h2 em,.light-section .section-title em{color:#a75e38}
-    .light-section .section-note{color:var(--muted-dark)}
-
-    /* navigation */
-    .top-progress{position:fixed;z-index:100;top:0;left:0;width:100%;height:2px;background:transparent}
-    .top-progress span{display:block;width:0;height:100%;background:var(--mint);box-shadow:0 0 14px #c5f36c88}
-    .site-header{position:fixed;z-index:90;inset:0 0 auto;background:rgba(8,13,22,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:12px;letter-spacing:.02em}
-    .brand-mark{width:35px;height:35px;display:grid;place-items:center;border:1px solid #d38c61a8;color:var(--gold);font:12px var(--mono);transform:rotate(45deg)}
-    .brand-mark span{transform:rotate(-45deg)}
-    .brand small{display:block;color:#82909d;font:9px var(--mono);letter-spacing:.14em;margin-top:3px}
-    .nav-links{display:flex;align-items:center;gap:27px}
-    .nav-links a{font-size:11px;color:#c0c8d0;transition:color .25s ease}
-    .nav-links a:hover,.nav-links a[aria-current="location"]{color:var(--mint)}
-    .nav-cta{border:1px solid #d38c6177;padding:11px 15px;color:var(--gold)!important}
-    .menu-btn{display:none;border:1px solid #ffffff38;background:transparent;color:white;padding:9px 12px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-
-    /* hero */
-    .hero{position:relative;min-height:800px;display:flex;align-items:center;padding:150px 0 92px;overflow:hidden;isolation:isolate;background:
-      radial-gradient(ellipse at 80% 35%,rgba(67,95,105,.22),transparent 34%),
-      radial-gradient(ellipse at 10% 90%,rgba(191,111,67,.12),transparent 34%),var(--bg)}
-    .hero:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.19;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(to bottom,black,transparent 95%)}
-    .hero:after{content:"";position:absolute;width:700px;height:700px;right:-270px;top:8%;border:1px solid rgba(211,140,97,.12);border-radius:50%;box-shadow:0 0 0 70px rgba(211,140,97,.025),0 0 0 140px rgba(211,140,97,.018),0 0 0 210px rgba(211,140,97,.012);z-index:-1;animation:orbitSlow 32s linear infinite}
-    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center;position:relative}
-    .hero-copy{position:relative;z-index:2}
-    .availability{display:inline-flex;align-items:center;gap:9px;border:1px solid #c5f36c42;background:#c5f36c0b;padding:9px 12px;color:#d8e9ba;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-    .availability i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px #c5f36c18;animation:pulse 2.4s ease-in-out infinite}
-    .hero h1{max-width:800px;font-size:clamp(54px,7.4vw,96px);line-height:.99;letter-spacing:-.078em;margin:30px 0 24px;font-weight:800}
-    .hero h1 .serif{font-family:var(--serif);font-weight:600;font-style:italic;color:var(--gold);letter-spacing:-.06em}
-    .hero-lede{max-width:560px;color:#aeb9c4;font-size:14px;line-height:2;margin:0}
-    .hero-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:34px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:15px;padding:15px 19px;font-size:11px;font-weight:800;letter-spacing:.02em;transition:transform .25s var(--ease),background .25s ease,border-color .25s ease}
-    .btn:hover{transform:translateY(-3px)}
-    .btn-primary{background:var(--mint);color:#10170b;border:1px solid var(--mint)}
-    .btn-primary:hover{background:#d7ff91}
-    .btn-outline{border:1px solid #ffffff38;color:#f4f0e8}
-    .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
-    .btn .arrow{font-size:16px;line-height:0}
-    .hero-footnote{display:flex;align-items:center;gap:14px;margin-top:35px;color:#778492;font:9px var(--mono);letter-spacing:.11em;text-transform:uppercase}
-    .hero-footnote:before{content:"";width:35px;height:1px;background:#d38c6177}
-    .hero-visual{position:relative;min-height:500px;display:grid;place-items:center;perspective:1000px}
-    .visual-glow{position:absolute;width:310px;height:310px;border-radius:50%;background:#d38c6119;filter:blur(65px);animation:glow 8s ease-in-out infinite alternate}
-    .orbit{position:absolute;width:420px;height:420px;border:1px solid #d38c6140;border-radius:50%;transform:rotateX(67deg) rotate(-25deg);animation:orbit 23s linear infinite}
-    .orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;width:9px;height:9px;background:var(--mint);box-shadow:0 0 22px #c5f36c;top:50%;left:-5px}
-    .orbit:after{width:5px;height:5px;top:10%;left:72%;background:var(--gold);box-shadow:0 0 16px var(--gold)}
-    .orbit-two{width:340px;height:340px;transform:rotateX(67deg) rotate(58deg);animation-duration:30s;animation-direction:reverse;border-color:#f0c39b2e}
-    .hero-card{position:relative;width:min(100%,360px);padding:24px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.18);box-shadow:0 32px 100px rgba(0,0,0,.42);backdrop-filter:blur(16px);transform:rotateY(-8deg) rotateX(4deg);animation:cardFloat 7s ease-in-out infinite}
-    .card-top,.card-bottom{display:flex;align-items:center;justify-content:space-between;color:#98a6b3;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-    .card-leds{display:flex;gap:5px}.card-leds i{width:5px;height:5px;border-radius:50%;background:#d38c61}
-    .monogram{width:148px;height:148px;display:grid;place-items:center;margin:42px auto 30px;position:relative;border:1px solid #d38c61a8;border-radius:50%;color:var(--gold);font:55px var(--serif);box-shadow:0 0 0 12px #d38c610b,0 0 0 34px #d38c6106,0 0 55px #d38c6121}
-    .monogram:before,.monogram:after{content:"";position:absolute;inset:13px;border:1px dashed #d38c6155;border-radius:50%;animation:orbit 28s linear infinite}
-    .monogram:after{inset:-17px;border-color:#c5f36c3d;animation-direction:reverse;animation-duration:40s}
-    .hero-card h2{text-align:center;font-size:20px;letter-spacing:-.04em;margin:0;color:#fff}
-    .hero-card p{text-align:center;margin:9px 0 27px;color:#9daab6;font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase}
-    .card-bottom{padding-top:15px;border-top:1px solid #ffffff20}
-    .card-bottom strong{color:var(--mint);font-weight:500}
-    .float-chip{position:absolute;z-index:2;padding:11px 13px;background:#f3f0e9;color:#18212b;font:9px var(--mono);letter-spacing:.07em;text-transform:uppercase;box-shadow:0 12px 40px #0005}
-    .chip-one{top:65px;right:-12px;transform:rotate(3deg)}
-    .chip-two{bottom:63px;left:-13px;background:var(--mint);transform:rotate(-4deg)}
-    .hero-index{position:absolute;right:0;bottom:15px;color:#586574;font:9px var(--mono);letter-spacing:.15em}
-
-    .signal-strip{background:#101925;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}
-    .signal-grid{display:grid;grid-template-columns:repeat(3,1fr)}
-    .signal{padding:25px 28px;border-right:1px solid #ffffff12;display:flex;align-items:center;gap:15px}
-    .signal:first-child{border-left:1px solid #ffffff12}
-    .signal .num{font:25px var(--serif);color:var(--copper)}
-    .signal span:last-child{color:#b5bec7;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-
-    /* about */
-    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:76px;align-items:start}
-    .manifesto{position:sticky;top:112px;background:var(--bg-soft);color:var(--white);padding:30px;min-height:365px;overflow:hidden}
-    .manifesto:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #d38c6133;border-radius:50%;right:-110px;bottom:-110px;box-shadow:0 0 0 30px #d38c6108,0 0 0 60px #d38c6105}
-    .manifesto small{color:var(--gold);font:9px var(--mono);letter-spacing:.17em}
-    .manifesto blockquote{position:relative;z-index:1;font:600 clamp(25px,3vw,35px)/1.3 var(--serif);margin:52px 0 28px;max-width:390px}
-    .manifesto p{position:relative;z-index:1;color:#97a4b0;font-size:11px;line-height:1.9;margin:0;max-width:300px}
-    .about-copy p{font-size:13px;line-height:2.15;color:#5c6671;margin:0 0 17px}
-    .about-copy strong{color:var(--ink)}
-    .fact-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:30px;border-top:1px solid var(--line-dark)}
-    .fact{padding:17px 12px 17px 0;border-bottom:1px solid var(--line-dark)}
-    .fact span{display:block;color:#8a939b;font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;margin-bottom:8px}
-    .fact strong{font-size:11px;line-height:1.5}
-
-    /* work */
-    .work-section{background:linear-gradient(180deg,#0d1521,#080d16)}
-    .work-section .section-head h2{color:var(--white)}
-    .work-section .section-note{color:#98a5b2}
-    .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .project{position:relative;min-height:485px;padding:27px;border:1px solid #ffffff18;background:linear-gradient(145deg,#162333,#0e1723);overflow:hidden;display:flex;flex-direction:column;transition:transform .45s var(--ease),border-color .35s ease,box-shadow .35s ease;transform-style:preserve-3d}
-    .project:hover{border-color:#d38c6170;box-shadow:0 24px 75px #0004}
-    .project:before{content:"";position:absolute;width:330px;height:330px;right:-170px;top:-180px;border:1px solid #d38c612c;border-radius:50%;box-shadow:0 0 0 35px #d38c6108,0 0 0 70px #d38c6105;transition:transform .8s var(--ease)}
-    .project:hover:before{transform:scale(1.14)}
-    .project-meta{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;color:var(--gold);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-    .project-visual{height:188px;position:relative;display:flex;align-items:center;justify-content:center;margin:24px 0 20px;perspective:700px}
-    .mock-window{width:78%;max-width:370px;padding:11px;background:#090f18;border:1px solid #ffffff28;box-shadow:0 20px 40px #0005;transform:rotateY(-10deg) rotateX(4deg);transition:transform .5s var(--ease)}
-    .project:hover .mock-window{transform:rotateY(-2deg) rotateX(0) translateY(-5px)}
-    .mock-top{height:13px;border-bottom:1px solid #ffffff20;display:flex;gap:4px;align-items:flex-start}
-    .mock-top i{width:4px;height:4px;border-radius:50%;background:#d38c61}
-    .mock-screen{display:grid;grid-template-columns:.7fr 1.3fr;gap:9px;padding:12px 3px 3px}
-    .mock-side span{display:block;height:5px;background:#ffffff19;margin:0 0 8px;border-radius:2px}
-    .mock-side span:first-child{background:#c5f36c88;width:75%}
-    .mock-main{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-    .mock-tile{height:44px;border:1px solid #d38c6140;background:linear-gradient(135deg,#d38c6120,#c5f36c0a);display:grid;place-items:center;color:var(--gold);font:8px var(--mono)}
-    .mock-tile.wide{grid-column:span 2;height:27px;color:#c5f36c}
-    .project-visual.orbit-visual:before{content:"";position:absolute;width:176px;height:176px;border-radius:50%;border:1px solid #c5f36c4c;box-shadow:0 0 0 22px #c5f36c08,0 0 0 45px #c5f36c04;animation:orbitSlow 28s linear infinite}
-    .project-visual.orbit-visual:after{content:"NOVA";position:absolute;width:95px;height:95px;border-radius:50%;display:grid;place-items:center;background:#182637;border:1px solid #c5f36c8a;color:var(--mint);font:15px var(--serif);box-shadow:0 0 35px #c5f36c20}
-    .project-visual.campus-visual:before{content:"";position:absolute;width:170px;height:118px;border:1px solid #d38c6177;transform:rotate(35deg) skew(-8deg);box-shadow:18px 18px 0 -1px #101b28,19px 19px 0 #d38c6144,36px 36px 0 -1px #101b28,37px 37px 0 #d38c6122}
-    .project-visual.campus-visual:after{content:"UCC / CAMPUS";position:absolute;padding:9px 12px;background:#d38c61;color:#111923;font:9px var(--mono);letter-spacing:.1em;transform:rotate(-5deg)}
-    .project-visual.queue-visual:before{content:"";position:absolute;width:195px;height:110px;border:1px solid #c5f36c88;background:repeating-linear-gradient(90deg,transparent 0 38px,#c5f36c18 39px 40px);transform:perspective(500px) rotateX(54deg) rotateZ(-14deg);box-shadow:0 20px 45px #0005}
-    .project-visual.queue-visual:after{content:"Q — 024";position:absolute;padding:13px 17px;background:#c5f36c;color:#0d1521;font:16px var(--mono);box-shadow:0 10px 28px #0006;transform:rotate(4deg)}
-    .project-visual.connect-visual:before{content:"";position:absolute;width:145px;height:145px;border:1px solid #d38c6170;border-radius:34px;transform:rotate(45deg);box-shadow:0 0 0 23px #d38c6109,0 0 0 46px #d38c6105}
-    .project-visual.connect-visual:after{content:"MCCI";position:absolute;padding:15px 19px;background:#d38c61;color:#111923;font:15px var(--serif);box-shadow:0 14px 36px #0005}
-    .project-category{position:relative;z-index:1;color:var(--mint);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-    .project h3{position:relative;z-index:1;font-size:25px;letter-spacing:-.05em;margin:9px 0 9px}
-    .project-description{position:relative;z-index:1;color:#a4b0bc;font-size:11px;line-height:1.9;max-width:520px;margin:0 0 19px}
-    .tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
-    .tag{border:1px solid #ffffff24;padding:7px 9px;color:#c1cbd4;font:8px var(--mono);letter-spacing:.04em}
-    .project-note{position:relative;z-index:1;margin-top:15px;color:#768594;font:8px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-
-    /* approach / leadership */
-    .approach-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark)}
-    .approach-item{padding:25px 22px 25px 0;border-right:1px solid var(--line-dark);margin-right:22px}
-    .approach-item:last-child{border-right:0;margin-right:0}
-    .approach-item .index{color:#a75e38;font:10px var(--mono)}
-    .approach-item h3{font-size:15px;margin:27px 0 10px}
-    .approach-item p{font-size:11px;color:#66717c;line-height:1.9;margin:0}
-    .timeline{display:grid;grid-template-columns:190px 1fr;gap:34px;padding:27px 0;border-top:1px solid var(--line-dark)}
-    .timeline:last-child{border-bottom:1px solid var(--line-dark)}
-    .timeline-date{color:#a75e38;font:10px var(--mono);letter-spacing:.08em}
-    .timeline h3{margin:0 0 5px;font-size:17px;letter-spacing:-.02em}
-    .timeline small{color:#8a939b;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-    .timeline p{max-width:760px;color:#64707b;font-size:12px;line-height:1.9;margin:13px 0 0}
-
-    /* skills */
-    .skills-section{background:var(--paper-2);color:var(--ink)}
-    .skills-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:65px}
-    .skills-intro p{max-width:390px;color:#66717c;font-size:12px;line-height:2;margin-top:24px}
-    .skill-groups{display:grid;grid-template-columns:1fr 1fr;gap:30px 36px}
-    .skill-group{border-top:1px solid #141d2738;padding-top:14px}
-    .skill-group h3{font:9px var(--mono);color:#a75e38;text-transform:uppercase;letter-spacing:.14em;margin:0 0 15px}
-    .skill-pills{display:flex;flex-wrap:wrap;gap:7px}
-    .skill-pills span{border:1px solid #17212b22;padding:9px 10px;color:#34404b;font-size:10px;transition:background .2s ease,border-color .2s ease}
-    .skill-pills span:hover{background:#fff;border-color:#a75e3880}
-
-    /* education */
-    .education-card{display:flex;justify-content:space-between;gap:28px;padding:30px;border:1px solid var(--line-dark);background:#f8f6f0}
-    .education-card h3{font-size:18px;letter-spacing:-.035em;margin:0 0 8px}
-    .education-card p{font-size:11px;color:#68737d;line-height:1.9;margin:5px 0}
-    .education-date{white-space:nowrap;color:#a75e38;font:9px var(--mono);letter-spacing:.1em}
-    .certificate{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--line-dark)}
-    .certificate h3{font-size:12px;margin:0 0 5px}.certificate p{font-size:10px;color:#77828b;margin:0}
-
-    /* contact */
-    .contact-section{position:relative;overflow:hidden;background:#090f18;padding:110px 0 35px}
-    .contact-section:before{content:"";position:absolute;width:600px;height:600px;border:1px solid #d38c6125;border-radius:50%;right:-250px;top:-310px;box-shadow:0 0 0 55px #d38c6108,0 0 0 110px #d38c6105}
-    .contact-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:end;padding-bottom:90px}
-    .contact-title{max-width:710px;font-size:clamp(46px,7.2vw,86px);line-height:1;letter-spacing:-.075em;margin:17px 0 20px}
-    .contact-title em{font-family:var(--serif);color:var(--gold);font-weight:600}
-    .contact-copy{max-width:460px;color:#9eabb7;font-size:12px;line-height:2}
-    .contact-links{display:grid;gap:0;border-top:1px solid #ffffff25}
-    .contact-links a{display:flex;justify-content:space-between;gap:12px;padding:17px 0;border-bottom:1px solid #ffffff25;color:#dbe0e4;font-size:12px;transition:color .2s ease,padding .2s ease}
-    .contact-links a:hover{color:var(--mint);padding-left:6px}
-    .footer-bottom{position:relative;border-top:1px solid #ffffff20;padding-top:22px;display:flex;justify-content:space-between;gap:18px;color:#758391;font:9px var(--mono);letter-spacing:.06em}
-    .footer-bottom a{color:#c7d0d7}.footer-bottom a:hover{color:var(--mint)}
-    .back-top{display:inline-flex;align-items:center;gap:9px}
-
-    /* interaction / reveal */
-    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-    .reveal.is-visible{opacity:1;transform:translateY(0)}
-    .delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}
-    .motion-toggle{position:fixed;z-index:80;right:17px;bottom:17px;display:flex;align-items:center;gap:8px;background:#111c29;border:1px solid #ffffff2a;color:#dbe3e8;padding:10px 12px;font:8px var(--mono);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 28px #0005}
-    .motion-toggle:hover{border-color:var(--mint);color:var(--mint)}
-    .motion-toggle:disabled{opacity:.65;cursor:not-allowed}
-    .motion-toggle .motion-icon{color:var(--mint);font-size:12px}
-
-    @keyframes pulse{0%,100%{box-shadow:0 0 0 5px #c5f36c18}50%{box-shadow:0 0 0 9px #c5f36c08}}
-    @keyframes orbit{to{transform:rotate(360deg)}}
-    @keyframes orbitSlow{to{transform:rotate(360deg)}}
-    @keyframes cardFloat{0%,100%{transform:translateY(0) rotateY(-8deg) rotateX(4deg)}50%{transform:translateY(-13px) rotateY(-5deg) rotateX(2deg)}}
-    @keyframes glow{from{transform:scale(.88);opacity:.55}to{transform:scale(1.12);opacity:1}}
-
-    @media(max-width:980px){
-      .hero{min-height:740px}.hero-grid{grid-template-columns:1fr  .8fr;gap:20px}.hero h1{font-size:clamp(52px,7vw,78px)}.hero-visual{min-height:420px}.orbit{width:350px;height:350px}.hero-card{width:310px}.chip-one{right:-8px}.chip-two{left:-6px}
-      .about-grid{gap:42px}.skills-layout{gap:35px}.approach-item{padding-right:12px;margin-right:12px}
-    }
-    @media(max-width:740px){
-      .shell{width:min(var(--max),calc(100% - 36px))}.section{padding:82px 0}.section-head{display:block;margin-bottom:35px}.section-note{margin-top:19px;max-width:470px}
-      .nav{height:68px}.menu-btn{display:block}.nav-links{display:none;position:fixed;inset:68px 0 auto;background:rgba(8,13,22,.98);padding:16px 22px 24px;border-bottom:1px solid #ffffff22;flex-direction:column;align-items:stretch;gap:0}
-      .nav-links.open{display:flex}.nav-links a{padding:16px 4px;border-bottom:1px solid #ffffff14;font-size:12px}.nav-links .nav-cta{margin-top:14px;text-align:center}
-      .hero{min-height:unset;padding:132px 0 62px}.hero-grid{grid-template-columns:1fr;gap:18px}.hero h1{font-size:clamp(51px,13vw,78px);max-width:640px}.hero-lede{font-size:13px}.hero-visual{min-height:365px;margin-top:7px}.orbit{width:310px;height:310px}.orbit-two{width:250px;height:250px}.hero-card{width:min(82%,330px);padding:20px}.monogram{width:122px;height:122px;font-size:45px;margin:30px auto 24px}.chip-one{right:2px;top:22px}.chip-two{left:0;bottom:32px}.hero-index{bottom:2px}
-      .signal-grid{grid-template-columns:1fr}.signal{padding:16px 4px;border-right:0;border-bottom:1px solid #ffffff12}.signal:first-child{border-left:0}.signal:last-child{border-bottom:0}
-      .about-grid,.skills-layout,.contact-grid{grid-template-columns:1fr;gap:30px}.manifesto{position:relative;top:auto;min-height:300px}.manifesto blockquote{margin:37px 0 22px}
-      .project-grid{grid-template-columns:1fr}.project{min-height:450px}.project-visual{height:160px}
-      .approach-grid{grid-template-columns:1fr 1fr}.approach-item{padding:21px 13px 21px 0;margin:0 14px 0 0;border-bottom:1px solid var(--line-dark)}.approach-item:nth-child(2){border-right:0;margin-right:0}.approach-item:nth-child(3),.approach-item:nth-child(4){border-bottom:0}.approach-item:nth-child(4){border-right:0;margin:0}
-      .timeline{grid-template-columns:1fr;gap:12px}.skill-groups{gap:25px 18px}.education-card{display:block}.education-date{display:block;margin-top:18px}.contact-section{padding-top:82px}.contact-grid{padding-bottom:55px}.contact-title{font-size:clamp(47px,12vw,74px)}.footer-bottom{flex-direction:column;line-height:1.8}.motion-toggle{right:10px;bottom:10px}
-    }
-    @media(max-width:420px){.skill-groups{grid-template-columns:1fr}.fact-grid{grid-template-columns:1fr}.fact{padding:13px 0}.project{padding:21px}.project-meta{font-size:8px}.float-chip{font-size:8px;padding:9px 10px}}
-    @media(prefers-reduced-motion:reduce){
-      *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-      .reveal{opacity:1;transform:none}
-    }
-    body.motion-paused *,body.motion-paused *::before,body.motion-paused *::after{animation-play-state:paused!important;scroll-behavior:auto!important}
-    body.motion-paused .reveal{opacity:1;transform:none}
+    :root{--night:#101715;--night-2:#18211d;--night-3:#222d27;--paper:#f0eee7;--paper-2:#e7e4da;--white:#fbfaf6;--ink:#151a17;--muted:#a2aaa2;--muted-dark:#6f766f;--line:rgba(255,255,255,.14);--line-dark:rgba(21,26,23,.15);--acid:#c8ec72;--copper:#cf9870;--blue:#9cb7d0;--max:1280px;--ease:cubic-bezier(.22,.75,.18,1)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--night);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}body.is-locked{overflow:hidden}a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;max-width:100%}::selection{background:var(--acid);color:var(--night)}
+    .grain{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+    .progress{position:fixed;left:0;top:0;height:2px;background:var(--acid);width:0;z-index:100;transform-origin:left}
+    .loader{position:fixed;inset:0;background:var(--night);z-index:200;display:grid;place-items:center;transition:opacity .65s var(--ease),visibility .65s var(--ease)}.loader.done{opacity:0;visibility:hidden}.loader-inner{width:min(280px,70vw)}.loader-brand{font:500 13px 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--acid);display:flex;justify-content:space-between}.loader-track{height:1px;background:rgba(255,255,255,.18);margin-top:18px;overflow:hidden}.loader-fill{height:100%;width:0;background:var(--acid);animation:load 1.05s var(--ease) forwards}@keyframes load{to{width:100%}}
+    .nav{height:82px;position:fixed;inset:0 0 auto;z-index:80;display:flex;align-items:center;padding:0 clamp(20px,5vw,76px);border-bottom:1px solid rgba(255,255,255,.08);background:rgba(16,23,21,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.nav-inner{width:100%;max-width:var(--max);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px;font:500 12px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}.brand-mark{width:35px;height:35px;border:1px solid rgba(200,236,114,.6);border-radius:50%;display:grid;place-items:center;color:var(--acid);font:500 11px 'DM Mono',monospace;position:relative}.brand-mark:after{content:'';position:absolute;inset:5px;border:1px solid rgba(200,236,114,.18);border-radius:50%}.nav-links{display:flex;align-items:center;gap:clamp(18px,3vw,42px)}.nav-links a{font:400 11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#c2c8c0;transition:color .25s}.nav-links a:hover{color:var(--acid)}.nav-action{display:flex;align-items:center;gap:10px;border:1px solid rgba(200,236,114,.42);padding:11px 15px;border-radius:2px;font:500 10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--acid);transition:background .25s,color .25s}.nav-action:hover{background:var(--acid);color:var(--night)}.nav-action i{width:6px;height:6px;border-radius:50%;background:var(--acid);box-shadow:0 0 0 4px rgba(200,236,114,.12)}.menu-toggle{display:none;border:1px solid var(--line);background:transparent;color:var(--white);padding:10px 12px}
+    .hero{min-height:850px;height:min(100svh,1040px);max-height:1080px;position:relative;display:flex;align-items:center;padding:130px clamp(20px,5vw,76px) 65px;overflow:hidden;background:radial-gradient(ellipse at 77% 44%,rgba(112,139,93,.18),transparent 31%),radial-gradient(ellipse at 14% 82%,rgba(86,111,96,.12),transparent 28%),var(--night)}.hero:before{content:'';position:absolute;width:720px;height:720px;border-radius:50%;right:2%;top:4%;border:1px solid rgba(255,255,255,.055);box-shadow:0 0 0 50px rgba(255,255,255,.013),0 0 0 100px rgba(255,255,255,.01)}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,23,21,0) 50%,rgba(16,23,21,.1) 100%);pointer-events:none}.hero-grid{width:100%;max-width:var(--max);margin:auto;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:4%;position:relative;z-index:2}.hero-copy{position:relative;z-index:4;padding-bottom:36px}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--acid);font:500 10px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;margin-bottom:26px}.eyebrow:before{content:'';width:27px;height:1px;background:var(--acid)}.hero-title{font:800 clamp(58px,8.2vw,124px)/.91 'Manrope',sans-serif;letter-spacing:-.075em;text-transform:uppercase;margin:0;max-width:850px}.hero-title .serif{font:500 italic .95em/.9 'Playfair Display',serif;letter-spacing:-.065em;text-transform:none;color:var(--acid);display:inline-block;padding-left:.06em}.hero-description{max-width:510px;color:#b4bcb4;font-size:15px;line-height:1.8;margin:31px 0 0}.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 27px;margin-top:32px;color:#a6afa6;font:400 10px 'DM Mono',monospace;letter-spacing:.09em;text-transform:uppercase}.hero-meta span{display:flex;gap:8px;align-items:center}.hero-meta b{color:var(--acid);font-weight:400}.hero-actions{display:flex;align-items:center;gap:18px;margin-top:35px}.button{display:inline-flex;align-items:center;gap:18px;padding:16px 19px;background:var(--acid);color:var(--night);font:600 10px 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;border:1px solid var(--acid);transition:transform .3s var(--ease),background .3s,color .3s}.button:hover{transform:translateY(-4px);background:transparent;color:var(--acid)}.button .arrow{font-size:17px;line-height:0}.text-link{font:500 10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#c8d0c6;border-bottom:1px solid rgba(255,255,255,.35);padding:0 0 7px;transition:color .25s,border .25s}.text-link:hover{color:var(--acid);border-color:var(--acid)}
+    .portrait-stage{position:relative;min-height:640px;display:flex;align-items:end;justify-content:center;isolation:isolate}.portrait-orbit{position:absolute;width:min(44vw,570px);aspect-ratio:1;border:1px solid rgba(200,236,114,.24);border-radius:50%;top:8%;left:50%;transform:translateX(-50%);box-shadow:0 0 0 26px rgba(200,236,114,.025),0 0 0 74px rgba(200,236,114,.018)}.portrait-orbit:before,.portrait-orbit:after{content:'';position:absolute;width:7px;height:7px;border-radius:50%;background:var(--acid);top:21%;left:12%;box-shadow:0 0 16px var(--acid)}.portrait-orbit:after{width:5px;height:5px;top:76%;left:auto;right:8%;background:var(--copper);box-shadow:0 0 14px var(--copper)}.portrait-frame{position:relative;width:min(100%,510px);height:min(72vh,710px);min-height:555px;border-radius:48% 48% 4px 4px/34% 34% 4px 4px;background:linear-gradient(150deg,#f9f8f3,#d6d5cb);overflow:hidden;box-shadow:0 35px 95px rgba(0,0,0,.28);transform:translateY(18px);animation:portrait-rise 1.1s .15s var(--ease) both}.portrait-frame:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 63%,rgba(16,23,21,.2) 100%);z-index:2;pointer-events:none}.portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;mix-blend-mode:multiply;filter:contrast(1.035) saturate(.93)}.portrait-label{position:absolute;right:-8px;bottom:85px;z-index:4;background:var(--acid);color:var(--night);padding:14px 18px;font:500 10px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-4deg);box-shadow:0 12px 32px rgba(0,0,0,.24)}.portrait-side-label{position:absolute;right:1%;top:20%;writing-mode:vertical-rl;color:rgba(255,255,255,.47);font:400 9px 'DM Mono',monospace;letter-spacing:.28em;text-transform:uppercase}.portrait-index{position:absolute;left:1%;bottom:17%;color:rgba(255,255,255,.5);font:400 9px 'DM Mono',monospace;letter-spacing:.2em;writing-mode:vertical-rl;transform:rotate(180deg)}@keyframes portrait-rise{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:translateY(18px)}}
+    .scroll-cue{position:absolute;bottom:28px;left:clamp(20px,5vw,76px);z-index:4;display:flex;gap:12px;align-items:center;color:#8e988e;font:400 9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.17em}.scroll-cue span{height:37px;width:1px;background:linear-gradient(var(--acid),transparent);animation:scroll-line 1.7s infinite}@keyframes scroll-line{0%,100%{transform:scaleY(.55);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+    .ticker{background:var(--acid);color:var(--night);overflow:hidden;padding:16px 0;transform:rotate(-1deg) scale(1.02);position:relative;z-index:4}.ticker-track{display:flex;width:max-content;animation:marquee 32s linear infinite}.ticker-item{display:flex;align-items:center;gap:26px;padding:0 24px;font:700 15px 'Manrope',sans-serif;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}.ticker-item span{font:400 14px 'Playfair Display',serif;font-style:italic}@keyframes marquee{to{transform:translateX(-50%)}}
+    .section{padding:clamp(90px,11vw,155px) clamp(20px,5vw,76px)}.container{max-width:var(--max);margin:auto}.section-kicker{font:500 10px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:12px}.section-kicker:before{content:'';width:26px;height:1px;background:currentColor}.section-heading{font:800 clamp(42px,6.2vw,82px)/.98 'Manrope',sans-serif;letter-spacing:-.07em;text-transform:uppercase;margin:22px 0 0}.section-heading em{font:500 italic .97em 'Playfair Display',serif;text-transform:none;letter-spacing:-.055em}.section-intro{font-size:14px;line-height:1.85;max-width:510px;color:var(--muted);margin-top:23px}
+    .work-section{background:var(--paper);color:var(--ink);position:relative}.work-section .section-kicker{color:#667160}.work-heading-row{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:53px}.work-heading-row .section-heading{max-width:750px}.work-count{font:500 10px 'DM Mono',monospace;letter-spacing:.13em;color:var(--muted-dark);text-transform:uppercase;text-align:right;padding-bottom:10px;white-space:nowrap}.work-intro{max-width:420px;color:#72786f;font-size:13px;line-height:1.8;margin:24px 0 0}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 29px}.filter{border:1px solid rgba(21,26,23,.22);background:transparent;color:#596259;padding:10px 15px;font:500 9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;transition:all .25s}.filter:hover,.filter.active{background:var(--night);border-color:var(--night);color:var(--acid)}.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 24px}.project-card{min-width:0;cursor:pointer;outline:none;transition:transform .35s var(--ease)}.project-card:hover{transform:translateY(-7px)}.project-card:focus-visible{outline:2px solid #667160;outline-offset:6px}.project-visual{height:clamp(250px,29vw,390px);position:relative;overflow:hidden;background:var(--night);display:grid;place-items:center;padding:24px}.project-visual:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.1),transparent 45%,rgba(0,0,0,.17))}.visual-edunova{background:radial-gradient(circle at 84% 19%,rgba(214,239,124,.28),transparent 24%),#243c35}.visual-campus{background:radial-gradient(circle at 18% 80%,rgba(129,164,193,.27),transparent 30%),#1b2b40}.visual-kingdom{background:radial-gradient(circle at 72% 22%,rgba(207,152,112,.32),transparent 27%),#3b2b22}.visual-creator{background:radial-gradient(circle at 70% 30%,rgba(171,139,241,.32),transparent 30%),#221e37}.visual-queue{background:radial-gradient(circle at 28% 20%,rgba(200,236,114,.25),transparent 26%),#1e342f}.visual-mcci{background:radial-gradient(circle at 78% 23%,rgba(213,163,115,.3),transparent 28%),#302821}.visual-penda{background:radial-gradient(circle at 75% 20%,rgba(236,180,133,.3),transparent 26%),#35302a}.visual-graph{background:radial-gradient(circle at 54% 48%,rgba(134,176,211,.26),transparent 35%),#172b3c}.visual-hospital{background:radial-gradient(circle at 70% 25%,rgba(121,192,178,.28),transparent 28%),#203633}
+    .mock-window{position:relative;z-index:1;width:min(100%,490px);height:88%;background:rgba(249,249,243,.96);border-radius:8px;overflow:hidden;box-shadow:0 25px 65px rgba(0,0,0,.32);color:#17211b;transform:rotate(-2deg);transition:transform .55s var(--ease)}.project-card:nth-child(even) .mock-window{transform:rotate(2deg)}.project-card:hover .mock-window{transform:rotate(0) scale(1.035)}.mock-top{height:29px;background:#e6e8e0;border-bottom:1px solid #d9ddd3;display:flex;align-items:center;padding:0 12px;gap:5px}.mock-dot{width:5px;height:5px;border-radius:50%;background:#b9c0b3}.mock-name{margin-left:8px;font:500 7px 'DM Mono',monospace;color:#677063}.mock-body{padding:16px;height:calc(100% - 29px)}.mock-small{font:500 7px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8a9388}.mock-title{font:800 clamp(15px,2vw,23px)/1 'Manrope',sans-serif;letter-spacing:-.06em;margin:7px 0 12px}.mock-row{display:flex;gap:8px}.mock-tile{background:#edf0e7;border-radius:5px;flex:1;padding:10px}.mock-value{font:800 16px 'Manrope',sans-serif;letter-spacing:-.05em}.mock-label{font:500 6px 'DM Mono',monospace;color:#748071;text-transform:uppercase;margin-top:5px}.mock-progress{height:5px;background:#dce3d3;border-radius:9px;margin-top:10px;overflow:hidden}.mock-progress i{display:block;height:100%;background:#89a957;border-radius:9px}.mock-list{display:grid;gap:6px;margin-top:13px}.mock-list div{display:flex;align-items:center;justify-content:space-between;background:#f1f2ec;padding:7px 9px;border-radius:4px;font:500 7px 'DM Sans',sans-serif}.mock-list b{font:500 7px 'DM Mono',monospace;color:#73836a}.mock-side{display:grid;grid-template-columns:78px 1fr;height:100%}.mock-sidebar{background:#172d49;padding:13px 8px;color:#f4f5f7;font:500 6px 'DM Mono',monospace;line-height:2.7}.mock-sidebar strong{display:block;color:#c9d7e3;font-size:8px;margin-bottom:12px}.mock-main{padding:13px 14px}.mock-course{display:grid;grid-template-columns:1fr 34px;gap:8px;background:#f1f3f3;padding:8px;border-radius:4px;margin-top:7px;align-items:center}.mock-course strong{font:700 8px 'Manrope',sans-serif}.mock-course small{display:block;font:6px 'DM Mono',monospace;color:#7d8a92;margin-top:3px}.mock-course em{font-style:normal;background:#d9e7ef;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font:700 8px 'Manrope',sans-serif}.mock-chart{height:50px;display:flex;align-items:end;gap:5px;margin-top:12px}.mock-chart i{flex:1;border-radius:3px 3px 0 0;background:#91ae76}.mock-flow{display:flex;gap:8px;margin-top:12px}.mock-metric{flex:1;background:#f0eae3;padding:11px;border-radius:4px}.mock-metric strong{font:800 17px 'Manrope',sans-serif;display:block}.mock-metric small{font:6px 'DM Mono',monospace;color:#907a68}.mock-table{margin-top:12px;display:grid;gap:5px}.mock-table span{height:18px;background:#f4eee8;border-radius:4px;display:flex;align-items:center;padding:0 8px;font:6px 'DM Mono',monospace;color:#76685b}.mock-phone{width:185px;height:95%;background:#0e1118;border:4px solid #333c3c;border-radius:22px;padding:8px;box-shadow:0 20px 45px rgba(0,0,0,.4);position:relative;z-index:1;transform:rotate(-4deg);transition:transform .5s var(--ease)}.project-card:hover .mock-phone{transform:rotate(0) translateY(-5px)}.phone-screen{height:100%;background:#f4f4ec;border-radius:14px;color:#17221d;padding:19px 10px 10px;overflow:hidden}.phone-brand{font:800 10px 'Manrope',sans-serif}.phone-greeting{font:800 16px/1.05 'Manrope',sans-serif;letter-spacing:-.05em;margin-top:24px}.phone-line{height:49px;border-radius:6px;background:#e4eadf;margin-top:9px;padding:8px;font:500 7px 'DM Mono',monospace}.phone-cta{background:#c8ec72;padding:9px;border-radius:5px;text-align:center;font:700 7px 'DM Mono',monospace;margin-top:10px}.ticket-big{font:800 clamp(36px,5vw,66px)/.9 'Manrope',sans-serif;color:#f4f5e8;letter-spacing:-.08em;text-align:center;position:relative;z-index:1}.ticket-big small{display:block;font:500 8px 'DM Mono',monospace;letter-spacing:.18em;color:var(--acid);margin-bottom:16px}.ticket-list{position:absolute;right:11%;bottom:17%;display:grid;gap:8px;z-index:1}.ticket-list span{border:1px solid rgba(255,255,255,.22);padding:8px 15px;color:#e3e8dd;font:500 8px 'DM Mono',monospace;letter-spacing:.08em;backdrop-filter:blur(9px)}.graph-svg{width:90%;height:82%;position:relative;z-index:1;filter:drop-shadow(0 0 14px rgba(150,197,228,.25))}.graph-svg line{stroke:rgba(178,213,235,.63);stroke-width:1.4}.graph-svg circle{fill:#c8ec72;stroke:#f5f8e9;stroke-width:2}.graph-svg text{fill:#eaf1ed;font:9px 'DM Mono',monospace}.project-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;color:#707970;font:500 9px 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase}.project-title-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:8px}.project-title{font:700 clamp(19px,2.3vw,28px)/1.06 'Manrope',sans-serif;letter-spacing:-.06em;margin:0}.project-arrow{width:34px;height:34px;border:1px solid rgba(21,26,23,.2);border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none;transition:all .25s}.project-card:hover .project-arrow{background:var(--night);color:var(--acid);border-color:var(--night);transform:rotate(45deg)}.project-description{font-size:12px;line-height:1.75;color:#747c73;max-width:550px;margin:10px 0 0}.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}.project-tags span{border:1px solid rgba(21,26,23,.15);padding:5px 8px;font:500 8px 'DM Mono',monospace;color:#667063;text-transform:uppercase;letter-spacing:.05em}.project-card[hidden]{display:none!important}.work-note{border-top:1px solid var(--line-dark);margin-top:72px;padding-top:20px;display:flex;justify-content:space-between;gap:25px;color:#71796e;font:400 10px 'DM Mono',monospace;letter-spacing:.06em}
+    .about-section{background:var(--night-2);position:relative;overflow:hidden}.about-section:after{content:'JDO';position:absolute;right:-3%;bottom:-20%;font:800 30vw/.8 'Manrope',sans-serif;letter-spacing:-.1em;color:rgba(255,255,255,.018);pointer-events:none}.about-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(45px,8vw,120px);align-items:center;position:relative;z-index:1}.about-photo-wrap{position:relative;max-width:445px}.about-photo{height:560px;background:#ebe8df;overflow:hidden;position:relative;border-radius:46% 46% 2px 2px/30% 30% 2px 2px;box-shadow:0 28px 70px rgba(0,0,0,.22)}.about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;mix-blend-mode:multiply}.about-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,rgba(16,23,21,.28));pointer-events:none}.photo-caption{display:flex;justify-content:space-between;gap:20px;margin-top:14px;color:#a7b0a6;font:400 9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em}.about-copy .section-heading{max-width:720px}.about-copy .section-heading em{color:var(--acid)}.about-copy p{font-size:14px;line-height:1.95;color:#b1b9b0;max-width:620px;margin:24px 0 0}.about-copy p strong{color:#f4f4eb;font-weight:600}.about-points{display:grid;grid-template-columns:1fr 1fr;gap:19px 27px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}.about-point small{display:block;color:var(--acid);font:500 9px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase}.about-point span{display:block;color:#d3d8d0;font-size:12px;margin-top:7px;line-height:1.5}
+    .timeline-section{background:var(--paper);color:var(--ink)}.timeline-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:8%;}.timeline-section .section-kicker{color:#697563}.timeline-lead{max-width:410px}.timeline-lead p{font-size:13px;line-height:1.85;color:#737a70;margin-top:23px}.timeline-list{border-top:1px solid var(--line-dark)}.timeline-item{display:grid;grid-template-columns:130px 1fr;gap:22px;padding:26px 0;border-bottom:1px solid var(--line-dark)}.timeline-date{font:500 9px 'DM Mono',monospace;color:#737c70;letter-spacing:.1em;text-transform:uppercase;padding-top:6px}.timeline-role{font:700 20px/1.12 'Manrope',sans-serif;letter-spacing:-.05em}.timeline-org{font:500 10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#78806f;margin-top:8px}.timeline-desc{font-size:12px;line-height:1.75;color:#777e74;margin-top:11px;max-width:600px}.education-card{margin-top:34px;background:var(--night);color:#f4f4ec;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:22px}.education-card small{color:var(--acid);font:500 9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.14em}.education-card strong{display:block;font:700 17px 'Manrope',sans-serif;letter-spacing:-.04em;margin-top:8px}.education-card span{display:block;font-size:11px;color:#a8b0a6;margin-top:5px}.grad-year{font:800 clamp(32px,4vw,52px)/1 'Manrope',sans-serif;letter-spacing:-.08em;color:var(--acid);white-space:nowrap}.grad-year small{display:block;color:#a9b2a7;text-align:right;font:400 8px 'DM Mono',monospace;letter-spacing:.12em;margin-top:8px}
+    .capabilities-section{background:#d7dace;color:var(--ink);padding-top:100px;padding-bottom:105px}.cap-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:46px}.cap-head .section-heading{max-width:660px}.cap-head p{font-size:12px;line-height:1.8;color:#6e776a;max-width:300px;margin:0 0 8px}.cap-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(21,26,23,.22);border-bottom:1px solid rgba(21,26,23,.22)}.capability{padding:25px 20px 27px 0;min-height:200px}.capability+.capability{border-left:1px solid rgba(21,26,23,.18);padding-left:22px}.cap-num{font:500 9px 'DM Mono',monospace;color:#7a8375;letter-spacing:.13em}.capability h3{font:700 17px/1.15 'Manrope',sans-serif;letter-spacing:-.04em;margin:30px 0 9px}.capability p{font-size:11px;line-height:1.75;color:#6e766d;margin:0;max-width:250px}.stack-line{margin-top:28px;color:#6c746a;font:500 9px/2.3 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase}.stack-line span{color:#222b25}.community-section{background:var(--night);padding-top:100px;padding-bottom:100px}.community-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}.community-section .section-heading em{color:var(--copper)}.community-section p{font-size:13px;line-height:1.85;color:#aeb7ad;max-width:500px}.achievement-list{border-top:1px solid var(--line)}.achievement{display:grid;grid-template-columns:45px 1fr;gap:15px;padding:19px 0;border-bottom:1px solid var(--line)}.achievement-num{font:500 9px 'DM Mono',monospace;color:var(--acid);padding-top:3px}.achievement strong{font:600 14px 'Manrope',sans-serif;letter-spacing:-.02em}.achievement span{display:block;font-size:11px;line-height:1.7;color:#9da79c;margin-top:6px}
+    .contact-section{background:var(--acid);color:var(--night);padding-top:clamp(90px,12vw,160px);padding-bottom:clamp(90px,12vw,145px);position:relative;overflow:hidden}.contact-section:after{content:'LET’S BUILD';position:absolute;left:-2%;bottom:-16%;font:800 23vw/.8 'Manrope',sans-serif;letter-spacing:-.09em;color:rgba(16,23,21,.055);white-space:nowrap;pointer-events:none}.contact-grid{position:relative;z-index:1;display:flex;align-items:end;justify-content:space-between;gap:50px}.contact-section .section-kicker{color:#536343}.contact-section .section-kicker:before{background:#536343}.contact-heading{font:800 clamp(54px,8.7vw,116px)/.89 'Manrope',sans-serif;letter-spacing:-.085em;text-transform:uppercase;margin:22px 0 0;max-width:850px}.contact-heading em{font:500 italic .98em 'Playfair Display',serif;text-transform:none;letter-spacing:-.06em}.contact-copy{font-size:13px;line-height:1.8;color:#526044;max-width:420px;margin-top:24px}.contact-mail{display:inline-block;font:600 clamp(16px,2vw,23px) 'Manrope',sans-serif;letter-spacing:-.04em;border-bottom:1px solid rgba(16,23,21,.45);padding-bottom:7px;margin-top:20px}.contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:190px}.contact-button{border:1px solid var(--night);padding:16px 18px;display:inline-flex;gap:20px;align-items:center;font:600 10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;transition:all .25s}.contact-button:hover{background:var(--night);color:var(--acid)}.contact-mini{font:500 9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:#596749}.footer{background:#0a100e;padding:30px clamp(20px,5vw,76px);color:#8d988e}.footer-inner{max-width:var(--max);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:22px}.footer-brand{font:500 10px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#dfe5da}.footer-links{display:flex;gap:20px;flex-wrap:wrap}.footer-links a{font:400 9px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}.footer-links a:hover{color:var(--acid)}.footer-note{font:400 8px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+    .modal{position:fixed;inset:0;z-index:150;background:rgba(4,8,7,.75);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:22px}.modal.open{display:flex}.modal-panel{width:min(680px,100%);max-height:min(82vh,760px);overflow:auto;background:var(--paper);color:var(--ink);padding:clamp(25px,5vw,48px);position:relative;box-shadow:0 30px 100px rgba(0,0,0,.45);animation:modal-in .35s var(--ease)}@keyframes modal-in{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:none}}.modal-close{position:absolute;right:20px;top:18px;width:36px;height:36px;border:1px solid var(--line-dark);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}.modal-kicker{font:500 9px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#78806d}.modal-title{font:800 clamp(29px,5vw,47px)/1 'Manrope',sans-serif;letter-spacing:-.07em;margin:17px 45px 17px 0}.modal-description{font-size:13px;line-height:1.85;color:#666e64}.modal-list{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}.modal-list li{padding-left:18px;position:relative;font-size:12px;line-height:1.7;color:#596257}.modal-list li:before{content:'+';position:absolute;left:0;color:#718b42;font-weight:700}.modal-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.modal-links a{padding:12px 14px;background:var(--night);color:var(--acid);font:500 9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em}.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:translateY(0)}.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}.reduce-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    @media(max-width:1050px){.hero{min-height:810px}.hero-grid{grid-template-columns:1.08fr .92fr;gap:1%}.hero-title{font-size:clamp(57px,8.3vw,94px)}.portrait-stage{min-height:590px}.portrait-frame{height:620px;min-height:unset}.portrait-side-label{right:0}.cap-grid{grid-template-columns:repeat(2,1fr)}.capability:nth-child(3){border-left:none;padding-left:0;border-top:1px solid rgba(21,26,23,.18)}.capability:nth-child(4){border-top:1px solid rgba(21,26,23,.18)}}
+    @media(max-width:760px){.nav{height:70px;padding:0 19px}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#111916;border-bottom:1px solid var(--line);padding:18px 22px 24px;flex-direction:column;align-items:flex-start;gap:20px}.nav-links.open{display:flex}.nav-links a{font-size:12px}.nav-action{margin-left:auto;padding:10px 12px;font-size:9px}.menu-toggle{display:block;margin-left:8px}.hero{height:auto;min-height:unset;max-height:none;padding:124px 20px 55px}.hero-grid{grid-template-columns:1fr;gap:16px}.hero-copy{padding-bottom:0}.eyebrow{margin-bottom:20px}.hero-title{font-size:clamp(56px,15vw,95px);max-width:650px}.hero-description{font-size:13px;margin-top:22px;max-width:520px}.hero-meta{margin-top:22px;gap:12px 20px}.hero-actions{margin-top:25px}.portrait-stage{min-height:560px;margin-top:8px}.portrait-orbit{width:min(82vw,490px);top:4%}.portrait-frame{width:min(88%,440px);height:560px;min-height:0}.portrait-label{right:0;bottom:70px}.portrait-side-label{right:1%;top:17%}.portrait-index{left:0;bottom:14%}.scroll-cue{display:none}.ticker{padding:13px 0}.ticker-item{font-size:12px;gap:16px;padding:0 15px}.section{padding:82px 20px}.work-heading-row{display:block;margin-bottom:35px}.work-count{text-align:left;margin-top:25px;padding:0}.project-grid{grid-template-columns:1fr;gap:32px}.project-visual{height:clamp(250px,70vw,380px)}.project-title{font-size:24px}.work-note{margin-top:45px;display:block;line-height:1.8}.work-note span{display:block}.about-grid{grid-template-columns:1fr;gap:40px}.about-photo-wrap{max-width:430px;margin:auto;width:100%}.about-photo{height:490px}.about-copy .section-heading{font-size:clamp(44px,11vw,68px)}.about-points{gap:16px}.timeline-layout{grid-template-columns:1fr;gap:40px}.timeline-item{grid-template-columns:94px 1fr;gap:15px;padding:21px 0}.timeline-role{font-size:17px}.education-card{padding:20px;align-items:flex-end}.education-card strong{font-size:15px}.grad-year{font-size:39px}.capabilities-section{padding-top:75px;padding-bottom:78px}.cap-head{display:block}.cap-head p{margin-top:23px}.cap-grid{grid-template-columns:1fr 1fr}.capability{min-height:190px;padding:22px 14px 22px 0}.capability+.capability{padding-left:14px}.capability:nth-child(3){padding-left:0}.capability h3{font-size:15px;margin-top:24px}.community-grid{grid-template-columns:1fr;gap:35px}.contact-grid{display:block}.contact-heading{font-size:clamp(53px,14vw,93px)}.contact-actions{margin-top:40px}.footer-inner{flex-direction:column;align-items:flex-start}.footer-note{margin-top:4px}}
+    @media(max-width:420px){.brand{font-size:10px;gap:8px}.brand-mark{width:31px;height:31px}.nav-action{font-size:8px;gap:7px;padding:9px}.hero-title{font-size:54px}.portrait-stage{min-height:460px}.portrait-frame{height:470px}.about-photo{height:420px}.timeline-item{grid-template-columns:1fr;gap:8px}.education-card{align-items:flex-start}.grad-year{font-size:32px}.cap-grid{grid-template-columns:1fr}.capability,.capability+.capability,.capability:nth-child(3),.capability:nth-child(4){border-left:none;border-top:1px solid rgba(21,26,23,.18);padding:20px 0;min-height:unset}.capability:first-child{border-top:0}.project-visual{padding:16px}.mock-side{grid-template-columns:60px 1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.ticker-track,.portrait-frame,.portrait-orbit,.scroll-cue span,.loader-fill{animation:none!important}.loader{display:none}*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"Person",
-    "name":"John Degraft Otoo",
-    "url":"https://john-degraft-otoo-portfolio-q8yq.vercel.app/",
-    "email":"mailto:jotoo8182@gmail.com",
-    "telephone":"+233509002625",
-    "address":{"@type":"PostalAddress","addressLocality":"Cape Coast","addressCountry":"GH"},
-    "alumniOf":{"@type":"CollegeOrUniversity","name":"University of Cape Coast"},
-    "sameAs":["https://www.linkedin.com/in/johnotoo","https://github.com/johnotoo"]
-  }
-  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="top-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
-  <header class="site-header">
-    <div class="shell nav">
-      <a class="brand" href="#home" aria-label="John Degraft Otoo home">
-        <span class="brand-mark"><span>JDO</span></span>
-        <span>JOHN DEGRAFT OTOO<small>SOFTWARE · AI · PRODUCT</small></span>
-      </a>
-      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#skills">Toolkit</a><a href="#education">Education</a><a class="nav-cta" href="#contact">Let's talk ↗</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="home">
-      <div class="shell hero-grid">
+  <div class="loader" id="loader" aria-hidden="true"><div class="loader-inner"><div class="loader-brand"><span>JDO / Portfolio</span><span>2026</span></div><div class="loader-track"><div class="loader-fill"></div></div></div></div>
+  <div class="grain" aria-hidden="true"></div><div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="nav"><div class="nav-inner">
+    <a class="brand" href="#top" aria-label="John Degraft Otoo home"><span class="brand-mark">JDO</span><span>John Degraft Otoo</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#work">Selected work</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#capabilities">Capabilities</a></nav>
+    <a class="nav-action" href="#contact"><i></i> Available for opportunities</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div></header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid">
         <div class="hero-copy">
-          <div class="availability reveal"><i aria-hidden="true"></i> Curious mind · Building with purpose</div>
-          <h1 class="reveal delay-1">I turn ideas into <span class="serif">useful</span> digital experiences.</h1>
-          <p class="hero-lede reveal delay-2">I'm John Degraft Otoo — a Computer Science & IT student, product builder and technology enthusiast exploring the intersection of software engineering, artificial intelligence and education.</p>
-          <div class="hero-actions reveal delay-3">
-            <a class="btn btn-primary" href="#work">Explore my work <span class="arrow">↘</span></a>
-            <a class="btn btn-outline" href="#contact">Start a conversation <span class="arrow">↗</span></a>
-          </div>
-          <div class="hero-footnote reveal delay-3">Based in Cape Coast, Ghana · Open to meaningful collaboration</div>
+          <div class="eyebrow">Computer Science · Product Builder · Founder</div>
+          <h1 class="hero-title">I build<br>what moves<br><span class="serif">people forward.</span></h1>
+          <p class="hero-description">I’m John Degraft Otoo — a Computer Science and IT student at the University of Cape Coast, building thoughtful digital products at the intersection of software, AI, education and community.</p>
+          <div class="hero-meta"><span><b>●</b> Cape Coast, Ghana</span><span><b>↗</b> Expected graduation 2028</span><span><b>✳</b> Building since 2024</span></div>
+          <div class="hero-actions"><a class="button" href="#work">Explore selected work <span class="arrow">↘</span></a><a class="text-link" href="#about">A little about me</a></div>
         </div>
-        <div class="hero-visual" aria-label="Abstract animated monogram graphic">
-          <div class="visual-glow"></div><div class="orbit"></div><div class="orbit orbit-two"></div>
-          <div class="hero-card">
-            <div class="card-top"><span>Personal profile / 001</span><span class="card-leds"><i></i><i></i><i></i></span></div>
-            <div class="monogram" aria-hidden="true">JDO</div>
-            <h2>John Degraft Otoo</h2>
-            <p>Learn · Build · Improve</p>
-            <div class="card-bottom"><span>UCC · GHANA</span><strong>AVAILABLE FOR IDEAS</strong></div>
-          </div>
-          <span class="float-chip chip-one">AI · Software · EdTech</span>
-          <span class="float-chip chip-two">Build with purpose ✳</span>
-          <span class="hero-index">PROFILE / 2026</span>
+        <div class="portrait-stage" aria-label="Portrait of John Degraft Otoo">
+          <div class="portrait-orbit" aria-hidden="true"></div>
+          <div class="portrait-frame"><img src="/assets/john-degraft-formal.webp" alt="John Degraft Otoo wearing a navy suit" fetchpriority="high"></div>
+          <div class="portrait-label">Curious by nature. Builder by choice.</div>
+          <div class="portrait-side-label">University of Cape Coast · Ghana</div><div class="portrait-index">Portrait / 01</div>
         </div>
       </div>
+      <div class="scroll-cue"><span></span> Scroll to explore</div>
     </section>
-
-    <div class="signal-strip" aria-label="Areas of focus">
-      <div class="shell signal-grid">
-        <div class="signal"><span class="num">01</span><span>Software engineering</span></div>
-        <div class="signal"><span class="num">02</span><span>AI-powered experiences</span></div>
-        <div class="signal"><span class="num">03</span><span>Education & community</span></div>
-      </div>
-    </div>
-
-    <section class="section light-section" id="about">
-      <div class="shell">
-        <div class="section-head reveal">
-          <div><span class="eyebrow">01 / The person behind the products</span><h2>Curious by nature.<br><em>Builder by choice.</em></h2></div>
-          <p class="section-note">I care about technology that solves real problems, expands access and gives people better ways to learn, work and connect.</p>
-        </div>
-        <div class="about-grid">
-          <aside class="manifesto reveal">
-            <small>THE PRINCIPLE / 001</small>
-            <blockquote>“Build things that make a meaningful difference in someone's everyday life.”</blockquote>
-            <p>A simple idea that shapes how I approach software, learning tools and the communities around them.</p>
-          </aside>
-          <div class="about-copy reveal delay-1">
-            <p>I'm an entrepreneurial <strong>Computer Science & Information Technology student at the University of Cape Coast (UCC), Ghana</strong>. I enjoy taking practical problems and translating them into thoughtful digital products.</p>
-            <p>My interests span web development, artificial intelligence, product thinking and educational technology. I have worked on learning platforms, campus-focused systems and community applications, with a focus on clear user journeys and useful functionality.</p>
-            <p>Beyond building products, I value collaboration, peer learning and community leadership. I enjoy helping people understand difficult concepts, organising learning activities and turning ideas into structured plans.</p>
-            <div class="fact-grid">
-              <div class="fact"><span>Based in</span><strong>Cape Coast, Ghana</strong></div>
-              <div class="fact"><span>Education</span><strong>BSc Computer Science & IT</strong></div>
-              <div class="fact"><span>Interests</span><strong>AI · EdTech · Software</strong></div>
-              <div class="fact"><span>Languages</span><strong>English · Twi</strong></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <div class="ticker" aria-label="Areas of work"><div class="ticker-track" aria-hidden="true">
+      <div class="ticker-item">Software <span>✳</span> Artificial Intelligence <span>✳</span> Education <span>✳</span> Community <span>✳</span> Digital Products <span>✳</span> Systems Thinking <span>✳</span></div>
+      <div class="ticker-item">Software <span>✳</span> Artificial Intelligence <span>✳</span> Education <span>✳</span> Community <span>✳</span> Digital Products <span>✳</span> Systems Thinking <span>✳</span></div>
+    </div></div>
     <section class="section work-section" id="work">
-      <div class="shell">
-        <div class="section-head reveal">
-          <div><span class="eyebrow">02 / Selected work</span><h2>Ideas shaped into<br><em>digital products.</em></h2></div>
-          <p class="section-note">A selection of learning, campus and community-focused projects from my product-building journey.</p>
+      <div class="container">
+        <div class="work-heading-row reveal"><div><div class="section-kicker">01 / Selected work</div><h2 class="section-heading">A growing body<br>of <em>real work.</em></h2><p class="work-intro">A selection of products, platforms and experiments I’ve worked on — from AI-powered learning to community systems and campus experiences.</p></div><div class="work-count">09 PROJECTS<br>2024 — 2026</div></div>
+        <div class="filters reveal" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all">All work · 09</button><button class="filter" data-filter="product">Products</button><button class="filter" data-filter="community">Community</button><button class="filter" data-filter="academic">Academic & systems</button></div>
+        <div class="project-grid" id="projectGrid">
+          <article class="project-card reveal" tabindex="0" role="button" data-category="product" data-project="edunova" aria-label="Open EduNova project details">
+            <div class="project-visual visual-edunova"><div class="mock-window"><div class="mock-top"><i class="mock-dot"></i><i class="mock-dot"></i><i class="mock-dot"></i><span class="mock-name">EDUNOVA / LEARNING SPACE</span></div><div class="mock-body"><div class="mock-small">Good afternoon, learner</div><div class="mock-title">Keep your learning streak alive.</div><div class="mock-row"><div class="mock-tile"><div class="mock-value">1,240 XP</div><div class="mock-label">Your experience</div></div><div class="mock-tile"><div class="mock-value">12 days</div><div class="mock-label">Current streak</div></div></div><div class="mock-small" style="margin-top:13px">Your weekly progress</div><div class="mock-progress"><i style="width:76%"></i></div><div class="mock-list"><div>Introduction to Algorithms <b>CONTINUE ↗</b></div><div>Object-Oriented Programming <b>82% DONE</b></div><div>Systems & Architecture <b>NEW LESSON</b></div></div></div></div></div>
+            <div class="project-meta"><span>01 / EdTech · Founder & CEO</span><span>2024 — Present</span></div><div class="project-title-row"><h3 class="project-title">EduNova</h3><span class="project-arrow">↗</span></div><p class="project-description">A gamified learning platform for African university students, with Nova AI tutoring, XP, streaks, leaderboards and a freemium direction.</p><div class="project-tags"><span>Claude AI</span><span>Gamification</span><span>Telecel MoMo</span></div>
+          </article>
+          <article class="project-card reveal reveal-delay-1" tabindex="0" role="button" data-category="product academic" data-project="kingdompower" aria-label="Open Kingdom Power Smart Campus System project details">
+            <div class="project-visual visual-campus"><div class="mock-window"><div class="mock-top"><i class="mock-dot"></i><i class="mock-dot"></i><i class="mock-dot"></i><span class="mock-name">KINGDOM POWER / SMART CAMPUS</span></div><div class="mock-side"><div class="mock-sidebar"><strong>KP / UCC</strong>Overview<br>My Courses<br>Assignments<br>AI Tutor<br>Resources<br>Admin</div><div class="mock-main"><div class="mock-small">Learning dashboard</div><div class="mock-title">Your semester, in focus.</div><div class="mock-course"><div><strong>Algorithms & Data Structures</strong><small>Week 04 · 3 lessons</small></div><em>78</em></div><div class="mock-course"><div><strong>Object-Oriented Java</strong><small>Week 06 · 2 tasks</small></div><em>92</em></div><div class="mock-small" style="margin-top:13px">Weekly learning activity</div><div class="mock-chart"><i style="height:35%"></i><i style="height:55%"></i><i style="height:42%"></i><i style="height:88%"></i><i style="height:68%"></i><i style="height:100%"></i><i style="height:76%"></i></div></div></div></div></div>
+            <div class="project-meta"><span>02 / AI-powered LMS · Founder & Admin</span><span>2024 — Present</span></div><div class="project-title-row"><h3 class="project-title">Kingdom Power Smart Campus</h3><span class="project-arrow">↗</span></div><p class="project-description">A learning management system concept and platform for UCC students, lecturers and administrators, integrating AI support, role-based dashboards and Supabase.</p><div class="project-tags"><span>React / JavaScript</span><span>Supabase</span><span>Claude AI</span></div>
+          </article>
+          <article class="project-card reveal" tabindex="0" role="button" data-category="community product" data-project="kingdomflow" aria-label="Open KingdomFlow project details">
+            <div class="project-visual visual-kingdom"><div class="mock-window"><div class="mock-top"><i class="mock-dot"></i><i class="mock-dot"></i><i class="mock-dot"></i><span class="mock-name">KINGDOMFLOW / MINISTRY DESK</span></div><div class="mock-body"><div class="mock-small">Your ministry at a glance</div><div class="mock-title">Connected. Growing. Together.</div><div class="mock-row"><div class="mock-metric"><strong>1.2k</strong><small>MEMBERS</small></div><div class="mock-metric"><strong>86%</strong><small>FOLLOW-UP</small></div><div class="mock-metric"><strong>24</strong><small>GROUPS</small></div></div><div class="mock-small" style="margin-top:15px">Ministry activity</div><div class="mock-table"><span>● Sunday gathering / Attendance recorded</span><span>● New member / Follow-up assigned</span><span>● Prayer team / Request received</span><span>● Community / Weekly update ready</span></div></div></div></div>
+            <div class="project-meta"><span>03 / Church & community platform</span><span>2024 — Present</span></div><div class="project-title-row"><h3 class="project-title">KingdomFlow</h3><span class="project-arrow">↗</span></div><p class="project-description">A church and ministry operations platform spanning members, attendance, visitors, follow-ups, giving, departments, events, prayer, communication and AI assistance.</p><div class="project-tags"><span>React</span><span>Firebase</span><span>AI</span><span>Google Workspace</span></div>
+          </article>
+          <article class="project-card reveal reveal-delay-1" tabindex="0" role="button" data-category="product" data-project="creatorforge" aria-label="Open CreatorForge AI project details">
+            <div class="project-visual visual-creator"><div class="mock-window"><div class="mock-top"><i class="mock-dot"></i><i class="mock-dot"></i><i class="mock-dot"></i><span class="mock-name">CREATORFORGE AI / CREATOR STUDIO</span></div><div class="mock-body"><div class="mock-small">Workspace / New project</div><div class="mock-title">One idea. Every format.</div><div class="mock-row"><div class="mock-tile"><div class="mock-small">01 / Script</div><div class="mock-value" style="font-size:13px">Story arc</div><div class="mock-progress"><i style="width:87%;background:#977ad0"></i></div></div><div class="mock-tile"><div class="mock-small">02 / Video</div><div class="mock-value" style="font-size:13px">00:45</div><div class="mock-progress"><i style="width:55%;background:#977ad0"></i></div></div></div><div class="mock-list"><div>✦ Scriptwriter <b>READY</b></div><div>✦ Thumbnail studio <b>READY</b></div><div>✦ Voice & video studio <b>IN WORKSPACE</b></div><div>✦ Brand kits & media library <b>CONNECTED</b></div></div></div></div></div>
+            <div class="project-meta"><span>04 / AI creative technology</span><span>2026</span></div><div class="project-title-row"><h3 class="project-title">CreatorForge AI</h3><span class="project-arrow">↗</span></div><p class="project-description">An AI-assisted content production workspace with scriptwriting, video and image studios, voice, thumbnails, editing, media management and brand kits.</p><div class="project-tags"><span>React</span><span>Gemini</span><span>Firebase</span><span>Motion</span></div>
+          </article>
+          <article class="project-card reveal" tabindex="0" role="button" data-category="product academic" data-project="queueless" aria-label="Open QueueLess project details">
+            <div class="project-visual visual-queue"><div class="ticket-big"><small>NOW SERVING</small>A–102</div><div class="ticket-list"><span>A–103 &nbsp; NEXT</span><span>A–104 &nbsp; WAITING</span><span>A–105 &nbsp; WAITING</span></div></div>
+            <div class="project-meta"><span>05 / Queue & service workflow</span><span>2026</span></div><div class="project-title-row"><h3 class="project-title">QueueLess</h3><span class="project-arrow">↗</span></div><p class="project-description">A UCC-focused ticket and queue management experience designed around separate Student, Staff and Administrator journeys, traceable ticket codes and service updates.</p><div class="project-tags"><span>AppDeploy</span><span>Service workflows</span><span>Role-based portals</span></div>
+          </article>
+          <article class="project-card reveal reveal-delay-1" tabindex="0" role="button" data-category="community product" data-project="mcci" aria-label="Open MCCI Connect project details">
+            <div class="project-visual visual-mcci"><div class="mock-phone"><div class="phone-screen"><div class="phone-brand">MCCI CONNECT</div><div class="phone-greeting">Your church.<br>Your community.</div><div class="phone-line">WELCOME BACK<br><strong>Stay connected this week.</strong></div><div class="phone-line">UPCOMING<br><strong>Community gathering</strong></div><div class="phone-line">YOUR COMMUNITY<br><strong>Updates · Groups · News</strong></div><div class="phone-cta">EXPLORE COMMUNITY</div></div></div></div>
+            <div class="project-meta"><span>06 / Community mobile experience</span><span>2026</span></div><div class="project-title-row"><h3 class="project-title">MCCI Connect</h3><span class="project-arrow">↗</span></div><p class="project-description">A mobile-first church community application, with ongoing work around simplified member onboarding, app functionality and Android delivery.</p><div class="project-tags"><span>AppDeploy</span><span>Android / PWA</span><span>Community</span></div>
+          </article>
+          <article class="project-card reveal" tabindex="0" role="button" data-category="product community" data-project="penda" aria-label="Open Penda project details">
+            <div class="project-visual visual-penda"><div class="mock-phone"><div class="phone-screen"><div class="phone-brand">PENDA / STAY FINDER</div><div class="phone-greeting">Find a place<br>to feel at home.</div><div class="phone-line">CAPE COAST · CAMPUS AREA<br><strong>Hostels that fit your life</strong></div><div class="phone-line">● Room availability<br><strong>Compare facilities & prices</strong></div><div class="phone-line">● Talk to managers<br><strong>Ask. Visit. Reserve.</strong></div><div class="phone-cta">DISCOVER HOSTELS</div></div></div></div>
+            <div class="project-meta"><span>07 / Student accommodation · Black Tech</span><span>2026</span></div><div class="project-title-row"><h3 class="project-title">Penda</h3><span class="project-arrow">↗</span></div><p class="project-description">A student hostel discovery and management project by Black Tech, planned around comparing accommodation, checking facilities and availability, contacting managers and making reservations.</p><div class="project-tags"><span>Black Tech</span><span>Group Leader</span><span>Product concept</span></div>
+          </article>
+          <article class="project-card reveal reveal-delay-1" tabindex="0" role="button" data-category="academic" data-project="navigator" aria-label="Open UCC Graph Navigator project details">
+            <div class="project-visual visual-graph"><svg class="graph-svg" viewBox="0 0 500 300" role="img" aria-label="Illustration of campus graph nodes and paths"><line x1="70" y1="90" x2="180" y2="45"/><line x1="180" y1="45" x2="300" y2="90"/><line x1="300" y1="90" x2="420" y2="48"/><line x1="70" y1="90" x2="130" y2="220"/><line x1="130" y1="220" x2="265" y2="175"/><line x1="265" y1="175" x2="300" y2="90"/><line x1="265" y1="175" x2="420" y2="235"/><line x1="420" y1="48" x2="420" y2="235"/><line x1="130" y1="220" x2="420" y2="235"/><line x1="180" y1="45" x2="265" y2="175"/><circle cx="70" cy="90" r="12"/><circle cx="180" cy="45" r="12"/><circle cx="300" cy="90" r="12"/><circle cx="420" cy="48" r="12"/><circle cx="130" cy="220" r="12"/><circle cx="265" cy="175" r="12"/><circle cx="420" cy="235" r="12"/><text x="42" y="68">START</text><text x="154" y="22">NODE B</text><text x="280" y="68">NODE C</text><text x="391" y="25">LIBRARY</text><text x="95" y="252">NODE E</text><text x="239" y="205">CAMPUS</text><text x="391" y="263">DESTINATION</text></svg></div>
+            <div class="project-meta"><span>08 / Data structures · Group 25</span><span>2026</span></div><div class="project-title-row"><h3 class="project-title">UCC Graph Navigator</h3><span class="project-arrow">↗</span></div><p class="project-description">A campus navigation learning project that applies graph representations, traversal and shortest-path thinking to routes between University of Cape Coast locations.</p><div class="project-tags"><span>Data Structures</span><span>Graph theory</span><span>Algorithms</span></div>
+          </article>
+          <article class="project-card reveal" tabindex="0" role="button" data-category="academic" data-project="hospital" aria-label="Open Hospital Patient Management System project details">
+            <div class="project-visual visual-hospital"><div class="mock-window"><div class="mock-top"><i class="mock-dot"></i><i class="mock-dot"></i><i class="mock-dot"></i><span class="mock-name">PATIENT MANAGEMENT / SYSTEM STUDY</span></div><div class="mock-body"><div class="mock-small">Clinical operations / concept preview</div><div class="mock-title">Care starts with clarity.</div><div class="mock-row"><div class="mock-tile"><div class="mock-value">01</div><div class="mock-label">Patient records</div></div><div class="mock-tile"><div class="mock-value">02</div><div class="mock-label">Appointments</div></div><div class="mock-tile"><div class="mock-value">03</div><div class="mock-label">Workflows</div></div></div><div class="mock-list"><div>Patient information <b>MODULE</b></div><div>Care coordination <b>STUDY</b></div><div>Service operations <b>EXPLORATION</b></div></div></div></div></div>
+            <div class="project-meta"><span>09 / Health systems exploration</span><span>Repository stage</span></div><div class="project-title-row"><h3 class="project-title">Hospital Patient Management</h3><span class="project-arrow">↗</span></div><p class="project-description">An early project repository in my systems portfolio. The public repository currently documents the project name only; detailed functionality is not yet published.</p><div class="project-tags"><span>Health technology</span><span>Early stage</span><span>Systems</span></div>
+          </article>
         </div>
-        <div class="project-grid">
-          <article class="project reveal">
-            <div class="project-meta"><span>Project / 01</span><span>EdTech · Learning</span></div>
-            <div class="project-visual orbit-visual" aria-hidden="true"></div>
-            <span class="project-category">Founder-led product initiative</span>
-            <h3>EduNova</h3>
-            <p class="project-description">A gamified learning platform concept for African university students, bringing together progress mechanics and personalised AI tutoring to make learning more engaging.</p>
-            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Claude AI</span><span class="tag">Gamification</span><span class="tag">Mobile money</span></div>
-            <div class="project-note">Product focus · Learning engagement · AI support</div>
-          </article>
-          <article class="project reveal delay-1">
-            <div class="project-meta"><span>Project / 02</span><span>AI · Campus systems</span></div>
-            <div class="project-visual campus-visual" aria-hidden="true"></div>
-            <span class="project-category">University-focused platform</span>
-            <h3>Kingdom Power Smart Campus System</h3>
-            <p class="project-description">An AI-powered learning management system concept for students, lecturers and administrators, with role-aware tools and connected learning support.</p>
-            <div class="tags"><span class="tag">Supabase</span><span class="tag">JavaScript</span><span class="tag">AI integration</span><span class="tag">Netlify</span></div>
-            <div class="project-note">Product focus · Learning management · Campus workflows</div>
-          </article>
-          <article class="project reveal">
-            <div class="project-meta"><span>Project / 03</span><span>Software engineering</span></div>
-            <div class="project-visual queue-visual" aria-hidden="true"></div>
-            <span class="project-category">University project · UCC</span>
-            <h3>QueueLess</h3>
-            <p class="project-description">A queue and ticket management application concept designed to organise service requests, issue unique ticket codes and help students follow their place in a service process.</p>
-            <div class="tags"><span class="tag">Web application</span><span class="tag">Ticket workflow</span><span class="tag">User roles</span><span class="tag">UCC</span></div>
-            <div class="project-note">Project focus · Service flow · Student experience</div>
-          </article>
-          <article class="project reveal delay-1">
-            <div class="project-meta"><span>Project / 04</span><span>Community · Mobile</span></div>
-            <div class="project-visual connect-visual" aria-hidden="true"></div>
-            <span class="project-category">Community application</span>
-            <h3>MCCI Connect</h3>
-            <p class="project-description">A community connection app initiative focused on making information and communication more accessible through a clear, mobile-friendly digital experience.</p>
-            <div class="tags"><span class="tag">Mobile-first UX</span><span class="tag">Community tools</span><span class="tag">App development</span></div>
-            <div class="project-note">Project focus · Communication · Community access</div>
-          </article>
+        <div class="work-note"><span>NOTE / UI panels are illustrative project visualisations, not product screenshots.</span><span>Designed & documented with care ↗</span></div>
+      </div>
+    </section>
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo-wrap reveal"><div class="about-photo"><img src="/assets/john-degraft-casual.webp" alt="John Degraft Otoo in a red and black polo shirt" loading="lazy"></div><div class="photo-caption"><span>John Degraft Otoo</span><span>Portrait / 02</span></div></div>
+        <div class="about-copy reveal reveal-delay-1"><div class="section-kicker">02 / The person behind the work</div><h2 class="section-heading">More than<br>the <em>code.</em></h2><p>I’m an entrepreneurial Computer Science and IT student who enjoys turning practical problems into useful digital experiences. My work sits across <strong>education technology, AI-powered tools, community platforms and workflow systems.</strong></p><p>Building for African users keeps me focused on accessibility, clear product thinking and solutions that can work in real conditions — including on modest devices and varying network quality.</p><p>Outside product development, I care about faith, learning communities and helping other students grow. I believe technology matters most when it creates opportunity for people.</p>
+          <div class="about-points"><div class="about-point"><small>Current base</small><span>Cape Coast, Ghana</span></div><div class="about-point"><small>University</small><span>University of Cape Coast</span></div><div class="about-point"><small>Working style</small><span>Curious · Iterative · User-focused</span></div><div class="about-point"><small>Interests</small><span>AI · EdTech · African tech ecosystems</span></div></div>
         </div>
       </div>
     </section>
-
-    <section class="section light-section" id="approach">
-      <div class="shell">
-        <div class="section-head reveal">
-          <div><span class="eyebrow">03 / How I work</span><h2>Thoughtful process.<br><em>Practical outcomes.</em></h2></div>
-          <p class="section-note">The process matters as much as the final interface. I aim to keep the work understandable, useful and grounded in real needs.</p>
-        </div>
-        <div class="approach-grid reveal">
-          <article class="approach-item"><span class="index">STEP / 01</span><h3>Understand</h3><p>Start with the people, the challenge and the outcome that would make the work worthwhile.</p></article>
-          <article class="approach-item"><span class="index">STEP / 02</span><h3>Structure</h3><p>Break the idea into clear user journeys, features, roles and manageable technical decisions.</p></article>
-          <article class="approach-item"><span class="index">STEP / 03</span><h3>Build</h3><p>Develop the experience in focused iterations, keeping usability and functionality in view.</p></article>
-          <article class="approach-item"><span class="index">STEP / 04</span><h3>Improve</h3><p>Test the experience, learn from feedback and refine the product as its needs become clearer.</p></article>
-        </div>
-        <div style="margin-top:68px" class="section-head reveal"><div><span class="eyebrow">04 / Leadership & experience</span><h2>Building products.<br><em>Supporting people.</em></h2></div><p class="section-note">Product work and community learning both shape the way I think about technology.</p></div>
-        <div class="timeline reveal"><div class="timeline-date">2024 — PRESENT</div><div><h3>Founder — EduNova</h3><small>Educational technology initiative</small><p>Developing a gamified learning concept with AI-assisted tutoring, learner engagement features and a focus on accessible digital learning experiences.</p></div></div>
-        <div class="timeline reveal"><div class="timeline-date">2024 — PRESENT</div><div><h3>Founder / Project Lead — Kingdom Power Smart Campus System</h3><small>AI-powered learning management concept · UCC</small><p>Working on digital tools for the university learning community, including student support, role-based workflows and AI-enabled learning assistance.</p></div></div>
-        <div class="timeline reveal"><div class="timeline-date">COMMUNITY</div><div><h3>Study Group Coordinator — Kingdom Power Group Studies</h3><small>Academic peer-learning community</small><p>Coordinating structured study activities and peer support for students, helping organise learning resources and keep group activities moving.</p></div></div>
-      </div>
-    </section>
-
-    <section class="section skills-section" id="skills">
-      <div class="shell skills-layout">
-        <div class="skills-intro reveal"><span class="eyebrow">05 / Technical toolkit</span><h2 class="section-title">Tools for turning ideas into <em>working products.</em></h2><p>A growing toolkit across programming, frontend development, AI integration, data, deployment and product delivery. The list reflects technologies and tools used across my learning and project work.</p></div>
-        <div class="skill-groups reveal delay-1">
-          <div class="skill-group"><h3>Programming</h3><div class="skill-pills"><span>JavaScript</span><span>Python</span><span>Java</span><span>Object-oriented programming</span></div></div>
-          <div class="skill-group"><h3>Web development</h3><div class="skill-pills"><span>HTML5</span><span>CSS3</span><span>React</span><span>Node.js</span></div></div>
-          <div class="skill-group"><h3>AI & data</h3><div class="skill-pills"><span>Claude AI API</span><span>SQL</span><span>Supabase</span><span>AI integration</span></div></div>
-          <div class="skill-group"><h3>Delivery & tools</h3><div class="skill-pills"><span>Netlify</span><span>PDF generation</span><span>Telecel MoMo API</span><span>Git & GitHub</span></div></div>
+    <section class="section timeline-section" id="journey">
+      <div class="container timeline-layout">
+        <div class="timeline-lead reveal"><div class="section-kicker">03 / Journey & leadership</div><h2 class="section-heading">Learning.<br>Leading.<br><em>Building.</em></h2><p>A student journey shaped by founder-led product work, peer leadership and a steady interest in systems that make everyday experiences better.</p><div class="education-card"><div><small>Education / 2024 — Present</small><strong>BSc Computer Science & IT</strong><span>University of Cape Coast · Cape Coast, Ghana</span></div><div class="grad-year">2028<small>EXPECTED GRADUATION</small></div></div></div>
+        <div class="timeline-list reveal reveal-delay-1">
+          <div class="timeline-item"><div class="timeline-date">2026 — Present</div><div><div class="timeline-role">Group Leader</div><div class="timeline-org">Black Tech · University of Cape Coast</div><p class="timeline-desc">Leading a five-member software project team preparing the Penda student accommodation platform, coordinating team direction, client engagement and delivery priorities.</p></div></div>
+          <div class="timeline-item"><div class="timeline-date">2024 — Present</div><div><div class="timeline-role">Founder & CEO</div><div class="timeline-org">EduNova · EdTech</div><p class="timeline-desc">Building a gamified learning experience with AI tutoring and motivation systems for African university students.</p></div></div>
+          <div class="timeline-item"><div class="timeline-date">2024 — Present</div><div><div class="timeline-role">Founder & Admin</div><div class="timeline-org">Kingdom Power Smart Campus System · UCC</div><p class="timeline-desc">Developing an AI-supported LMS with role-based experiences and learning tools for students, lecturers and administrators.</p></div></div>
+          <div class="timeline-item"><div class="timeline-date">2024 — Present</div><div><div class="timeline-role">Study Group Coordinator</div><div class="timeline-org">Kingdom Power Group Studies · UCC</div><p class="timeline-desc">Supporting structured study groups across core CS/IT courses, with peer leaders and weekly encouragement and prayer sessions.</p></div></div>
+          <div class="timeline-item"><div class="timeline-date">May 2026</div><div><div class="timeline-role">ChatGPT as Your Assistant</div><div class="timeline-org">FreeCourse · Certificate</div><p class="timeline-desc">Completed a course on using AI assistants for productivity, automation and workflow enhancement.</p></div></div>
         </div>
       </div>
     </section>
-
-    <section class="section light-section" id="education">
-      <div class="shell">
-        <div class="section-head reveal"><div><span class="eyebrow">06 / Education & learning</span><h2>Learning with <em>purpose.</em></h2></div><p class="section-note">A foundation in computing, strengthened through practical projects and continuous learning.</p></div>
-        <article class="education-card reveal">
-          <div><h3>BSc Computer Science & Information Technology</h3><p>University of Cape Coast (UCC) · Cape Coast, Ghana</p><p>Selected coursework includes Operating Systems, Object-Oriented Programming in Java, Algorithms and Critical Thinking.</p></div>
-          <span class="education-date">2023 — PRESENT</span>
-        </article>
-        <div class="certificate reveal"><div><h3>ChatGPT as Your Assistant</h3><p>FreeCourse · Certificate ID: 5bkn3mbmuz</p></div><span class="education-date">18 MAY 2026</span></div>
+    <section class="section capabilities-section" id="capabilities">
+      <div class="container"><div class="cap-head reveal"><div><div class="section-kicker">04 / What I bring</div><h2 class="section-heading">From the first<br>idea to the <em>details.</em></h2></div><p>I enjoy working across the product journey — understanding a problem, shaping the experience and connecting the technology behind it.</p></div>
+        <div class="cap-grid reveal"><div class="capability"><div class="cap-num">01 / PRODUCT</div><h3>Product thinking</h3><p>Problem framing, feature planning, user journeys and turning ideas into focused product experiences.</p></div><div class="capability"><div class="cap-num">02 / ENGINEERING</div><h3>Web development</h3><p>Building responsive interfaces and application workflows with modern web technologies.</p></div><div class="capability"><div class="cap-num">03 / INTELLIGENCE</div><h3>AI integration</h3><p>Applying AI models to tutoring, content creation, learning support and productivity experiences.</p></div><div class="capability"><div class="cap-num">04 / SYSTEMS</div><h3>Connected systems</h3><p>Thinking through data, roles, payments, integrations and reliable end-to-end workflows.</p></div></div>
+        <div class="stack-line reveal">TECH TOOLKIT / <span>JavaScript ES6+ · Python · Java OOP · HTML5 · CSS3 · React · Node.js · SQL · Supabase · Firebase · Claude AI API · Gemini · Netlify · ReportLab · Telecel MoMo</span></div>
       </div>
     </section>
-
-    <footer class="contact-section" id="contact">
-      <div class="shell">
-        <div class="contact-grid">
-          <div class="reveal"><span class="eyebrow">07 / Let's build something meaningful</span><h2 class="contact-title">Have an idea worth <em>building?</em></h2><p class="contact-copy">I'm open to thoughtful conversations about software, AI, education technology, collaboration and opportunities to create useful digital products.</p><div class="hero-actions"><a class="btn btn-primary" href="mailto:jotoo8182@gmail.com?subject=Let's%20build%20something">Send me an email <span class="arrow">↗</span></a></div></div>
-          <div class="contact-links reveal delay-1">
-            <a href="mailto:jotoo8182@gmail.com"><span>Email</span><strong>jotoo8182@gmail.com ↗</strong></a>
-            <a href="tel:+233509002625"><span>Phone</span><strong>+233 509 002 625 ↗</strong></a>
-            <a href="https://www.linkedin.com/in/johnotoo" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>Connect professionally ↗</strong></a>
-            <a href="https://github.com/johnotoo" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>Explore my code ↗</strong></a>
-          </div>
-        </div>
-        <div class="footer-bottom"><span>© 2026 John Degraft Otoo. All rights reserved.</span><span>Designed with intention · <a class="back-top" href="#home">Back to top ↑</a></span></div>
+    <section class="section community-section">
+      <div class="container community-grid"><div class="reveal"><div class="section-kicker">05 / Beyond the interface</div><h2 class="section-heading">Technology<br>with <em>purpose.</em></h2><p>Some of my most meaningful work is about people: helping students learn together, building tools for communities and creating systems that bring structure to shared goals.</p><p>I value thoughtful collaboration, clear communication, continuous learning and the responsibility that comes with building products others may rely on.</p></div>
+        <div class="achievement-list reveal reveal-delay-1"><div class="achievement"><div class="achievement-num">01</div><div><strong>Two EdTech products</strong><span>EduNova and Kingdom Power Smart Campus System, developed while studying at UCC.</span></div></div><div class="achievement"><div class="achievement-num">02</div><div><strong>Peer and project leadership</strong><span>Group Leader for Black Tech and ongoing involvement in academic study-group leadership.</span></div></div><div class="achievement"><div class="achievement-num">03</div><div><strong>Learning resources</strong><span>Created structured PDF study guides for core Computer Science and IT courses using Python ReportLab.</span></div></div><div class="achievement"><div class="achievement-num">04</div><div><strong>Community-minded building</strong><span>Exploring technology for churches, university services, accommodation and learning communities.</span></div></div></div>
       </div>
-    </footer>
+    </section>
+    <section class="section contact-section" id="contact"><div class="container contact-grid"><div class="reveal"><div class="section-kicker">06 / Start a conversation</div><h2 class="contact-heading">Have a good<br><em>problem to solve?</em></h2><p class="contact-copy">I’m open to meaningful collaborations, internships, product opportunities and conversations with people building useful things.</p><a class="contact-mail" href="mailto:jotoo8182@gmail.com">jotoo8182@gmail.com ↗</a></div><div class="contact-actions reveal reveal-delay-1"><a class="contact-button" href="mailto:jotoo8182@gmail.com">Send an email <span>↗</span></a><a class="text-link" style="color:#34412e;border-color:#64734f" href="https://www.linkedin.com/in/johnotoo" target="_blank" rel="noopener">LinkedIn profile ↗</a><a class="text-link" style="color:#34412e;border-color:#64734f" href="https://github.com/degraftjohn2040-sudo" target="_blank" rel="noopener">GitHub profile ↗</a><span class="contact-mini">Cape Coast, Ghana · GMT</span></div></div></section>
   </main>
-
-  <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations"><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">Pause motion</span></button>
+  <footer class="footer"><div class="footer-inner"><div class="footer-brand">JDO / John Degraft Otoo · 2026</div><div class="footer-links"><a href="#top">Back to top ↑</a><a href="https://www.linkedin.com/in/johnotoo" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/degraftjohn2040-sudo" target="_blank" rel="noopener">GitHub</a><a href="mailto:jotoo8182@gmail.com">Email</a></div><div class="footer-note">Designed with intention / Built to keep growing</div></div></footer>
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-panel"><button class="modal-close" id="modalClose" aria-label="Close project details">×</button><div class="modal-kicker" id="modalKicker">Project details</div><h2 class="modal-title" id="modalTitle">Project</h2><p class="modal-description" id="modalDescription"></p><ul class="modal-list" id="modalList"></ul><div class="modal-links" id="modalLinks"></div></div></div>
   <script>
-    (() => {
-      const body = document.body;
-      const menuButton = document.getElementById('menu-btn');
-      const nav = document.getElementById('nav-links');
-      const progress = document.getElementById('scroll-progress');
-      const motionButton = document.getElementById('motion-toggle');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const closeMenu = () => {
-        nav.classList.remove('open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.textContent = 'Menu';
-        body.classList.remove('menu-open');
-      };
-      menuButton.addEventListener('click', () => {
-        const opening = !nav.classList.contains('open');
-        nav.classList.toggle('open', opening);
-        menuButton.setAttribute('aria-expanded', String(opening));
-        menuButton.textContent = opening ? 'Close' : 'Menu';
-        body.classList.toggle('menu-open', opening);
-      });
-      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-
-      const updateProgress = () => {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-        progress.style.width = `${Math.min(100, Math.max(0, percent))}%`;
-      };
-      window.addEventListener('scroll', updateProgress, { passive: true });
-      updateProgress();
-
-      const revealItems = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && !reduceMotion) {
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-        revealItems.forEach(item => observer.observe(item));
-      } else {
-        revealItems.forEach(item => item.classList.add('is-visible'));
-      }
-
-      const sections = document.querySelectorAll('main section[id], footer[id]');
-      if ('IntersectionObserver' in window) {
-        const sectionObserver = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            nav.querySelectorAll('a[href^="#"]').forEach(link => {
-              if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
-              else link.removeAttribute('aria-current');
-            });
-          });
-        }, { rootMargin: '-35% 0px -55% 0px' });
-        sections.forEach(section => sectionObserver.observe(section));
-      }
-
-      let paused = reduceMotion;
-      motionButton.disabled = reduceMotion;
-      if (reduceMotion) motionButton.querySelector('.motion-label').textContent = 'Reduced motion';
-      const setMotion = value => {
-        paused = value;
-        body.classList.toggle('motion-paused', paused);
-        motionButton.setAttribute('aria-pressed', String(paused));
-        motionButton.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations');
-        motionButton.querySelector('.motion-icon').textContent = paused ? '▶' : 'Ⅱ';
-        motionButton.querySelector('.motion-label').textContent = reduceMotion ? 'Reduced motion' : (paused ? 'Play motion' : 'Pause motion');
-      };
-      setMotion(paused);
-      motionButton.addEventListener('click', () => setMotion(!paused));
-    })();
+    const projectDetails={
+      edunova:{kicker:'01 / EdTech · Founder & CEO · 2024–Present',title:'EduNova',description:'EduNova is a gamified learning platform built around the idea that learning should feel clear, rewarding and personal. It is designed for African university students, with AI-supported learning and motivation loops.',points:['Gamified learning with XP, streaks and leaderboards.','Nova, an AI tutor powered by Claude, for personalised learning support.','Freemium subscription direction with Telecel Mobile Money integration.','Designed with low-bandwidth accessibility and rapid deployment in mind.'],links:[]},
+      kingdompower:{kicker:'02 / AI-powered LMS · Founder & Admin · 2024–Present',title:'Kingdom Power Smart Campus System',description:'An AI-supported learning management experience for the University of Cape Coast ecosystem, planned around the needs of students, lecturers and administrators.',points:['Role-based dashboards and learning workflows.','Claude AI support for course content generation and tutoring.','Supabase-backed data and real-time subscriptions, with local fallback storage.','Netlify deployment workflows and Telecel MoMo payment flows described in the project CV.'],links:[]},
+      kingdomflow:{kicker:'03 / Community platform · KingdomFlow 2',title:'KingdomFlow',description:'A modern church and ministry operations platform intended to bring community administration and engagement into one connected workspace.',points:['Member, family, visitor, attendance and follow-up management.','Departments, ministries, groups, events, prayer requests and contributions.','Communication centre concepts spanning email, WhatsApp and lower-cost SMS workflows.','AI assistance and Google Workspace-connected experiences in the evolving product.'],links:[['Open KingdomFlow','https://kingdomflow.zite.so'],['GitHub project','https://github.com/degraftjohn2040-sudo/kingdomflow']]},
+      creatorforge:{kicker:'04 / AI creative technology · 2026',title:'CreatorForge AI',description:'An AI-assisted content production workspace designed to help creators move from a single idea into multiple content formats.',points:['Dedicated scriptwriting, video, image and voice studios.','Thumbnail design, video editing and media library workflows.','Projects, brand kits, integrations and an AI copilot experience.','The connected GitHub source includes React, Firebase and Gemini AI dependencies.'],links:[]},
+      queueless:{kicker:'05 / Queue management · 2026',title:'QueueLess',description:'A queue and service-request platform shaped around common campus service challenges, with separate experiences for students, staff and administrators.',points:['Student ticket creation and unique ticket-code workflows.','Staff review, approval and student notification journeys.','Administrative monitoring and service oversight.','Ticket lookup and downloadable ticket information were part of the intended feature set.'],links:[['Open QueueLess demo','https://queueless-8uwkht.v2.appdeploy.ai/']]},
+      mcci:{kicker:'06 / Church community mobile experience · 2026',title:'MCCI Connect',description:'A mobile-first community app for Miracle City Church International, with work focused on making member access and communication easier.',points:['Community connection and member onboarding experience.','Ongoing changes around a lighter registration flow.','Android packaging and alignment between the native shell and the working web application.'],links:[['Open MCCI Connect','https://mcci-connect-s7ej00.v2.appdeploy.ai/'],['GitHub project','https://github.com/degraftjohn2040-sudo/MCCI-CONECT-']]},
+      penda:{kicker:'07 / Student accommodation · Black Tech · 2026',title:'Penda',description:'Penda is the hostel management and student accommodation project being developed by Black Tech for students seeking places to stay around a university environment.',points:['Discover and compare hostels, prices, facilities and availability.','Connect with hostel managers through messaging and calls.','Support booking or reservation workflows and payment journeys.','My role: Group Leader, responsible for team direction and client-facing coordination.'],links:[]},
+      navigator:{kicker:'08 / Data Structures & Algorithms · Group 25',title:'UCC Graph Navigator',description:'A campus navigation learning project that applies graph data structures to the problem of connecting places across the University of Cape Coast.',points:['Represent campus locations as graph vertices and paths as edges.','Explore traversal and shortest-path algorithms.','Explain how graph models can support route discovery and navigation.','Course project context: UCC Data Structures and Algorithms, Group 25.'],links:[]},
+      hospital:{kicker:'09 / Health systems exploration · Repository stage',title:'Hospital Patient Management System',description:'A project repository in my broader interest in useful information systems. The public repository currently exposes only the project name, so detailed modules and implementation status are not claimed here.',points:['Listed as an early-stage project repository.','Detailed feature set and release status are not yet published.'],links:[['View GitHub repository','https://github.com/degraftjohn2040-sudo/hospital-patient-management-system']]}
+    };
+    const modal=document.getElementById('projectModal');const modalTitle=document.getElementById('modalTitle');const modalKicker=document.getElementById('modalKicker');const modalDescription=document.getElementById('modalDescription');const modalList=document.getElementById('modalList');const modalLinks=document.getElementById('modalLinks');let lastFocus=null;
+    function openProject(key){const p=projectDetails[key];if(!p)return;lastFocus=document.activeElement;modalKicker.textContent=p.kicker;modalTitle.textContent=p.title;modalDescription.textContent=p.description;modalList.innerHTML='';p.points.forEach(t=>{const li=document.createElement('li');li.textContent=t;modalList.appendChild(li)});modalLinks.innerHTML='';p.links.forEach(([label,url])=>{const a=document.createElement('a');a.href=url;a.textContent=label+' ↗';a.target='_blank';a.rel='noopener';modalLinks.appendChild(a)});modal.classList.add('open');document.body.classList.add('is-locked');document.getElementById('modalClose').focus()}
+    function closeProject(){modal.classList.remove('open');document.body.classList.remove('is-locked');if(lastFocus)lastFocus.focus()}
+    document.querySelectorAll('.project-card').forEach(card=>{card.addEventListener('click',()=>openProject(card.dataset.project));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject(card.dataset.project)}})});
+    document.getElementById('modalClose').addEventListener('click',closeProject);modal.addEventListener('click',e=>{if(e.target===modal)closeProject()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeProject()});
+    document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const value=btn.dataset.filter;document.querySelectorAll('.project-card').forEach(card=>{const cats=card.dataset.category.split(' ');card.hidden=value!=='all'&&!cats.includes(value)})}));
+    const menu=document.getElementById('navLinks'),toggle=document.getElementById('menuToggle');toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰'});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));
+    const progress=document.getElementById('progress');function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%'}window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduce&&'IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in');obs.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -45px 0px'});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
+    window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader')?.classList.add('done'),reduce?0:1050)});setTimeout(()=>document.getElementById('loader')?.classList.add('done'),1800);
   </script>
 </body>
 </html>
