@@ -159,6 +159,39 @@
     @media(max-width:650px){.credential-grid{grid-template-columns:1fr;gap:14px}.credential-card{min-height:0;padding:24px}.credential-copy h3{font-size:24px}.credential-index{font-size:10px}.credential-facts span{font-size:10px}}
     @media(prefers-reduced-motion:reduce){.credential-card{transition:none}.credential-card:hover{transform:none}}
 
+
+    /* High-contrast readability fixes for the journey and leadership section */
+    .timeline-section{background:#f4f3ed;color:#151b17}
+    .timeline-section .section-kicker{color:#40513e}
+    .timeline-lead p{color:#354238;font-size:15px;line-height:1.9}
+    .timeline-list{border-top:1px solid #aab2a5}
+    .timeline-item{border-bottom:1px solid #c2c9be;gap:24px;padding:30px 0}
+    .timeline-date{color:#3e4c40;font-size:11px;line-height:1.6;font-weight:700}
+    .timeline-role{color:#101713;font-size:clamp(22px,2vw,27px);line-height:1.2;font-weight:800;letter-spacing:-.045em}
+    .timeline-org{color:#35463a;font-size:12px;line-height:1.6;font-weight:700;letter-spacing:.075em;margin-top:10px}
+    .timeline-desc{color:#354039;font-size:15px;line-height:1.85;font-weight:450;margin-top:13px}
+    .education-card{background:#111916;border:1px solid rgba(200,236,114,.4);padding:28px 30px}
+    .education-card small{color:#d2f18a;font-size:11px;line-height:1.7}
+    .education-card strong{color:#fff;font-size:20px;line-height:1.35}
+    .education-card span{color:#e1e8df;font-size:13px;line-height:1.7}
+    .grad-year{color:#d2f18a}
+    .grad-year small{color:#f0f3e9;font-size:9px;line-height:1.5}
+    #journey .timeline-lead.reveal,#journey .timeline-list.reveal{opacity:1!important;transform:none!important}
+    @media(max-width:760px){
+      .timeline-item{grid-template-columns:1fr;gap:8px;padding:24px 0}
+      .timeline-date{font-size:11px}
+      .timeline-role{font-size:24px}
+      .timeline-org{font-size:12px}
+      .timeline-desc{font-size:15px;line-height:1.85}
+      .education-card{padding:22px 20px;align-items:flex-start}
+      .education-card strong{font-size:18px}
+      .education-card span{font-size:12px}
+      .grad-year{font-size:36px}
+    }
+    @media(prefers-contrast:more){
+      .timeline-org,.timeline-desc,.timeline-date,.timeline-lead p{color:#111916}
+    }
+
   </style>
 </head>
 <body>
