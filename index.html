@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101715">
-  <meta name="description" content="John Degraft Otoo is a Information Technology student, software builder and founder in Cape Coast, Ghana, creating products across AI, education, community and digital systems.">
+  <meta name="description" content="John Degraft Otoo is a full-stack developer, AI and EdTech builder, and two-time EdTech founder studying Information Technology at the University of Cape Coast in Ghana.">
   <meta name="author" content="John Degraft Otoo">
   <meta property="og:type" content="website">
   <meta property="og:title" content="John Degraft Otoo — Building with purpose">
-  <meta property="og:description" content="BSc Information Technology student at the University of Cape Coast, software builder and founder. Cape Coast, Ghana. Expected graduation 2028.">
+  <meta property="og:description" content="BSc Information Technology student at the University of Cape Coast, full-stack developer and two-time EdTech founder. Cape Coast, Ghana. Expected graduation 2028.">
   <meta property="og:image" content="/assets/john-degraft-formal.webp">
   <meta name="twitter:card" content="summary_large_image">
   <title>John Degraft Otoo — Building with purpose</title>
@@ -140,6 +140,25 @@
     @media(max-width:420px){.hero-title{font-size:clamp(56px,15vw,72px)}.hero-meta{font-size:10px}.project-meta{font-size:10px}.credential-card{grid-template-columns:1fr}.credential-index{grid-column:auto}.credential-seal{margin-bottom:2px}}
     @media(prefers-reduced-motion:reduce){.hero:before,.portrait-orbit,.portrait-frame,.hero-copy .eyebrow,.hero-title,.hero-description,.hero-meta,.hero-actions{animation:none!important}.reveal{filter:none;transform:none}}
 
+  
+    /* Certificate gallery and impact refinements */
+    .credential-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative;z-index:1}
+    .credential-card{display:flex;flex-direction:column;align-items:stretch;gap:20px;min-height:350px;padding:28px;border-radius:3px;border:1px solid rgba(200,236,114,.24);background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.022));box-shadow:0 20px 65px rgba(0,0,0,.18);backdrop-filter:blur(12px);transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
+    .credential-card:hover{transform:translateY(-6px);border-color:rgba(200,236,114,.58);box-shadow:0 28px 75px rgba(0,0,0,.27)}
+    .credential-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .credential-seal{width:66px;height:66px;flex:0 0 66px;font-size:21px}
+    .credential-index{writing-mode:horizontal-tb;font-size:10px;letter-spacing:.12em;color:#c7d3bd;white-space:nowrap}
+    .credential-overline{font-size:10px;line-height:1.5;letter-spacing:.1em}
+    .credential-copy h3{font-size:clamp(20px,1.7vw,25px);line-height:1.22;letter-spacing:-.04em;margin:10px 0}
+    .credential-copy p{font-size:14.5px;line-height:1.75;color:#d1d9cf;margin:0}
+    .credential-facts{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:17px}
+    .credential-facts span{display:inline-flex;max-width:100%;padding:7px 9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.035);font:500 10px/1.55 'DM Mono',monospace;letter-spacing:.015em;color:#d1d9cf;overflow-wrap:anywhere}
+    .credential-facts .credential-ref{color:var(--acid);border-color:rgba(200,236,114,.28)}
+    .credential-footnote{font-size:13px;line-height:1.8;color:#c3cdc0;margin-top:24px}
+    @media(max-width:1050px){.credential-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:650px){.credential-grid{grid-template-columns:1fr;gap:14px}.credential-card{min-height:0;padding:24px}.credential-copy h3{font-size:24px}.credential-index{font-size:10px}.credential-facts span{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){.credential-card{transition:none}.credential-card:hover{transform:none}}
+
   </style>
 </head>
 <body>
@@ -148,7 +167,7 @@
   <div class="pointer-light" aria-hidden="true"></div><div class="progress" id="progress" aria-hidden="true"></div>
   <header class="nav"><div class="nav-inner">
     <a class="brand" href="#top" aria-label="John Degraft Otoo home"><span class="brand-mark">JDO</span><span>John Degraft Otoo</span></a>
-    <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#work">Selected work</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#credentials">Credentials</a><a href="#capabilities">Capabilities</a></nav>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#work">Selected work</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#credentials">Certificates</a><a href="#capabilities">Capabilities</a></nav>
     <a class="nav-action" href="#contact"><i></i> Available for opportunities</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
   </div></header>
@@ -156,9 +175,9 @@
     <section class="hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow">Computer Science · Product Builder · Founder</div>
+          <div class="eyebrow">Full-Stack Developer · AI &amp; EdTech Builder · Founder</div>
           <h1 class="hero-title">I build<br>what moves<br><span class="serif">people forward.</span></h1>
-          <p class="hero-description">I’m John Degraft Otoo — a Information Technology student at the University of Cape Coast, building thoughtful digital products at the intersection of software, AI, education and community.</p>
+          <p class="hero-description">I’m John Degraft Otoo — a BSc Information Technology student at the University of Cape Coast, full-stack developer and two-time EdTech founder building useful digital products across software, AI, education and community.</p>
           <div class="hero-meta"><span><b>●</b> Cape Coast, Ghana</span><span><b>↗</b> Expected graduation 2028</span><span><b>✳</b> Building since 2024</span></div>
           <div class="hero-actions"><a class="button" href="#work">Explore selected work <span class="arrow">↘</span></a><a class="text-link" href="#about">A little about me</a></div>
         </div>
@@ -230,14 +249,13 @@
     </section>
     <section class="section timeline-section" id="journey">
       <div class="container timeline-layout">
-        <div class="timeline-lead reveal"><div class="section-kicker">03 / Journey & leadership</div><h2 class="section-heading">Learning.<br>Leading.<br><em>Building.</em></h2><p>A student journey shaped by founder-led product work, peer leadership and a steady interest in systems that make everyday experiences better.</p><div class="education-card"><div><small>Education / 2024 — Present</small><strong>BSc Information Technology</strong><span>University of Cape Coast · Cape Coast, Ghana</span></div><div class="grad-year">2028<small>EXPECTED GRADUATION</small></div></div></div>
+        <div class="timeline-lead reveal"><div class="section-kicker">03 / Journey & leadership</div><h2 class="section-heading">Learning.<br>Leading.<br><em>Building.</em></h2><p>A student journey shaped by founder-led product work, peer leadership and a steady interest in systems that make everyday experiences better.</p><div class="education-card"><div><small>Education / 2023 — Present</small><strong>BSc Information Technology</strong><span>University of Cape Coast · Cape Coast, Ghana</span></div><div class="grad-year">2028<small>EXPECTED GRADUATION</small></div></div></div>
         <div class="timeline-list reveal reveal-delay-1">
           <div class="timeline-item"><div class="timeline-date">2026 — Present</div><div><div class="timeline-role">Group Leader</div><div class="timeline-org">Black Tech · University of Cape Coast</div><p class="timeline-desc">Leading a five-member software project team preparing the Penda student accommodation platform, coordinating team direction, client engagement and delivery priorities.</p></div></div>
           <div class="timeline-item"><div class="timeline-date">2024 — Present</div><div><div class="timeline-role">Founder & CEO</div><div class="timeline-org">EduNova · EdTech</div><p class="timeline-desc">Building a gamified learning experience with AI tutoring and motivation systems for African university students.</p></div></div>
           <div class="timeline-item"><div class="timeline-date">2024 — Present</div><div><div class="timeline-role">Founder & Admin</div><div class="timeline-org">Kingdom Power Smart Campus System · UCC</div><p class="timeline-desc">Developing an AI-supported LMS with role-based experiences and learning tools for students, lecturers and administrators.</p></div></div>
           <div class="timeline-item"><div class="timeline-date">2024 — Present</div><div><div class="timeline-role">Study Group Leader</div><div class="timeline-org">Kingdom Power Group Studies · UCC</div><p class="timeline-desc">Leading structured study groups across core Computer Science and IT courses, supporting peer learning, shared preparation and weekly encouragement and prayer sessions.</p></div></div>
-          <div class="timeline-item"><div class="timeline-date">Current role</div><div><div class="timeline-role">Setup Leader</div><div class="timeline-org">Miracle City Church International · UCC Campus, Cape Coast</div><p class="timeline-desc">Serving in a setup leadership role within the Miracle City Church International UCC Campus community in Cape Coast.</p></div></div>
-          <div class="timeline-item"><div class="timeline-date">May 2026</div><div><div class="timeline-role">ChatGPT as Your Assistant</div><div class="timeline-org">FreeCourse · Certificate</div><p class="timeline-desc">Completed a course on using AI assistants for productivity, automation and workflow enhancement.</p></div></div>
+          <div class="timeline-item"><div class="timeline-date">2024 — Present</div><div><div class="timeline-role">Setup Team Leader</div><div class="timeline-org">Miracle City Church International · UCC Campus, Cape Coast</div><p class="timeline-desc">Serving in a setup leadership role within the Miracle City Church International UCC Campus community in Cape Coast.</p></div></div>
         </div>
       </div>
     </section>
@@ -245,34 +263,50 @@
       <div class="container">
         <div class="credential-heading reveal">
           <div>
-            <div class="section-kicker">04 / Professional development</div>
+            <div class="section-kicker">04 / Certificates &amp; professional development</div>
             <h2 class="section-heading">Learning that<br><em>keeps moving.</em></h2>
           </div>
-          <p class="credential-intro">A record of ongoing learning alongside university study and hands-on product work. I only list credentials that are documented and can be identified.</p>
+          <p class="credential-intro">Six documented credentials across artificial intelligence, cybersecurity, database management, application development and productivity software — complementing my Information Technology studies.</p>
         </div>
-        <article class="credential-card reveal reveal-delay-1">
-          <div class="credential-seal" aria-hidden="true"><span>AI</span><i>✳</i></div>
-          <div class="credential-copy">
-            <div class="credential-overline">Verified entry in supplied CV · 18 May 2026</div>
-            <h3>ChatGPT as Your Assistant</h3>
-            <p>FreeCourse · Professional course covering the use of AI assistants for productivity, automation and workflow enhancement.</p>
-            <div class="credential-id"><span>Certificate ID</span><strong>5bkn3mbmuz</strong></div>
-          </div>
-          <div class="credential-index">CREDENTIAL / 01</div>
-        </article>
-        <p class="credential-footnote">This is the certificate currently listed in the CV provided. Additional certificates can be added with their exact titles, issuers and dates.</p>
+        <div class="credential-grid">
+          <article class="credential-card reveal reveal-delay-1">
+            <div class="credential-card-head"><div class="credential-seal" aria-hidden="true"><span>AI</span><i>✳</i></div><div class="credential-index">CERTIFICATE / 01</div></div>
+            <div class="credential-copy"><div class="credential-overline">ADBI E-Learning · 14 Aug 2026</div><h3>Artificial Intelligence (AI) for Social Impact</h3><p>Professional learning in the use of artificial intelligence for social-impact applications.</p><div class="credential-facts"><span>Duration · 1 hour</span><span class="credential-ref">Certificate ID · 191528-178-667-3487</span></div></div>
+          </article>
+          <article class="credential-card reveal reveal-delay-1">
+            <div class="credential-card-head"><div class="credential-seal" aria-hidden="true"><span>CY</span><i>✳</i></div><div class="credential-index">CERTIFICATE / 02</div></div>
+            <div class="credential-copy"><div class="credential-overline">ADBI E-Learning · 14 Aug 2026</div><h3>Cybersecurity</h3><p>Professional development in cybersecurity.</p><div class="credential-facts"><span>Duration · 1 hour</span><span class="credential-ref">Certificate ID · 191528-178-667-2154</span></div></div>
+          </article>
+          <article class="credential-card reveal reveal-delay-1">
+            <div class="credential-card-head"><div class="credential-seal" aria-hidden="true"><span>DB</span><i>✳</i></div><div class="credential-index">CERTIFICATE / 03</div></div>
+            <div class="credential-copy"><div class="credential-overline">Adobe Learning Manager · Jun 2026</div><h3>Relational Database Management Systems</h3><p>Focused learning in relational database management systems.</p><div class="credential-facts"><span>Duration · 3h 45m</span></div></div>
+          </article>
+          <article class="credential-card reveal reveal-delay-1">
+            <div class="credential-card-head"><div class="credential-seal" aria-hidden="true"><span>PHP</span><i>✳</i></div><div class="credential-index">CERTIFICATE / 04</div></div>
+            <div class="credential-copy"><div class="credential-overline">Alison · Jun 2026</div><h3>Diploma in Application Development Using PHP and MySQL</h3><p>Diploma-level study in application development using PHP and MySQL.</p><div class="credential-facts"><span>Score · 80%</span></div></div>
+          </article>
+          <article class="credential-card reveal reveal-delay-1">
+            <div class="credential-card-head"><div class="credential-seal" aria-hidden="true"><span>MS</span><i>✳</i></div><div class="credential-index">CERTIFICATE / 05</div></div>
+            <div class="credential-copy"><div class="credential-overline">Alison · Dec 2025</div><h3>Microsoft Office Access 2013 — Basic, Intermediate &amp; Advanced</h3><p>Completed the Basic, Intermediate and Advanced learning levels for Microsoft Office Access 2013.</p><div class="credential-facts"><span>Scores · 86% / 94% / 86%</span></div></div>
+          </article>
+          <article class="credential-card reveal reveal-delay-1">
+            <div class="credential-card-head"><div class="credential-seal" aria-hidden="true"><span>GPT</span><i>✳</i></div><div class="credential-index">CERTIFICATE / 06</div></div>
+            <div class="credential-copy"><div class="credential-overline">FreeCourse · May 2026</div><h3>ChatGPT as Your Assistant</h3><p>Learning focused on using ChatGPT as a practical assistant for productivity and everyday tasks.</p><div class="credential-facts"><span class="credential-ref">Credential ID · 5bkn3mbmuz</span></div></div>
+          </article>
+        </div>
+        <p class="credential-footnote">Certificate titles, providers, dates, durations, scores and IDs are listed as recorded in my CV. Verification links and supporting documents are available on request.</p>
       </div>
     </section>
 
     <section class="section capabilities-section" id="capabilities">
       <div class="container"><div class="cap-head reveal"><div><div class="section-kicker">05 / What I bring</div><h2 class="section-heading">From the first<br>idea to the <em>details.</em></h2></div><p>I enjoy working across the product journey — understanding a problem, shaping the experience and connecting the technology behind it.</p></div>
         <div class="cap-grid reveal"><div class="capability"><div class="cap-num">01 / PRODUCT</div><h3>Product thinking</h3><p>Problem framing, feature planning, user journeys and turning ideas into focused product experiences.</p></div><div class="capability"><div class="cap-num">02 / ENGINEERING</div><h3>Web development</h3><p>Building responsive interfaces and application workflows with modern web technologies.</p></div><div class="capability"><div class="cap-num">03 / INTELLIGENCE</div><h3>AI integration</h3><p>Applying AI models to tutoring, content creation, learning support and productivity experiences.</p></div><div class="capability"><div class="cap-num">04 / SYSTEMS</div><h3>Connected systems</h3><p>Thinking through data, roles, payments, integrations and reliable end-to-end workflows.</p></div></div>
-        <div class="stack-line reveal">TECH TOOLKIT / <span>JavaScript ES6+ · Python · Java OOP · HTML5 · CSS3 · React · Node.js · SQL · Supabase · Firebase · Claude AI API · Gemini · Netlify · ReportLab · Telecel MoMo</span></div>
+        <div class="stack-line reveal">TECH TOOLKIT / <span>JavaScript ES6+ · Python · Java · HTML5 · CSS3 · React · Node.js · Express.js · Tailwind CSS · Framer Motion · SQL · Supabase / PostgreSQL · Firebase · REST APIs · real-time subscriptions · Claude AI API · ChatGPT API · Gemini · Git / GitHub · Netlify CI/CD · Figma · Canva · Chart.js · ReportLab · Telecel Mobile Money</span></div>
       </div>
     </section>
     <section class="section community-section">
       <div class="container community-grid"><div class="reveal"><div class="section-kicker">06 / Beyond the interface</div><h2 class="section-heading">Technology<br>with <em>purpose.</em></h2><p>Some of my most meaningful work is about people: helping students learn together, building tools for communities and creating systems that bring structure to shared goals.</p><p>I value thoughtful collaboration, clear communication, continuous learning and the responsibility that comes with building products others may rely on.</p></div>
-        <div class="achievement-list reveal reveal-delay-1"><div class="achievement"><div class="achievement-num">01</div><div><strong>Two EdTech products</strong><span>EduNova and Kingdom Power Smart Campus System, developed while studying at UCC.</span></div></div><div class="achievement"><div class="achievement-num">02</div><div><strong>Peer and project leadership</strong><span>Group Leader for Black Tech and ongoing involvement in academic study-group leadership.</span></div></div><div class="achievement"><div class="achievement-num">03</div><div><strong>Learning resources</strong><span>Created structured PDF study guides for core Computer Science and IT courses using Python ReportLab.</span></div></div><div class="achievement"><div class="achievement-num">04</div><div><strong>Community-minded building</strong><span>Exploring technology for churches, university services, accommodation and learning communities.</span></div></div></div>
+        <div class="achievement-list reveal reveal-delay-1"><div class="achievement"><div class="achievement-num">02</div><div><strong>Production platforms shipped</strong><span>EduNova and Kingdom Power Smart Campus System — two EdTech platforms built while studying at UCC.</span></div></div><div class="achievement"><div class="achievement-num">50+</div><div><strong>Active users and students supported</strong><span>Learning and community experiences designed to support real student needs.</span></div></div><div class="achievement"><div class="achievement-num">95%+</div><div><strong>Reported satisfaction for Nova tutor</strong><span>Feedback reported for the AI tutor serving students through the EduNova learning experience.</span></div></div><div class="achievement"><div class="achievement-num">06</div><div><strong>Peer study groups organized</strong><span>Supported shared learning and academic preparation across core Computer Science and IT courses.</span></div></div><div class="achievement"><div class="achievement-num">30+</div><div><strong>Students reached with study guides</strong><span>Created PDF exam-preparation guides for four core courses and shared them with fellow students.</span></div></div></div>
       </div>
     </section>
     <section class="section contact-section" id="contact"><div class="container contact-grid"><div class="reveal"><div class="section-kicker">07 / Start a conversation</div><h2 class="contact-heading">Have a good<br><em>problem to solve?</em></h2><p class="contact-copy">I’m open to meaningful collaborations, internships, product opportunities and conversations with people building useful things.</p><a class="contact-mail" href="mailto:jotoo8182@gmail.com">jotoo8182@gmail.com ↗</a></div><div class="contact-actions reveal reveal-delay-1"><a class="contact-button" href="mailto:jotoo8182@gmail.com">Send an email <span>↗</span></a><a class="text-link" style="color:#34412e;border-color:#64734f" href="https://www.linkedin.com/in/johnotoo" target="_blank" rel="noopener">LinkedIn profile ↗</a><a class="text-link" style="color:#34412e;border-color:#64734f" href="https://github.com/degraftjohn2040-sudo" target="_blank" rel="noopener">GitHub profile ↗</a><span class="contact-mini">Cape Coast, Ghana · GMT</span></div></div></section>
@@ -288,8 +322,8 @@
       },{passive:true});
     }
     const projectDetails={
-      edunova:{kicker:'01 / EdTech · Founder & CEO · 2024–Present',title:'EduNova',description:'EduNova is a gamified learning platform built around the idea that learning should feel clear, rewarding and personal. It is designed for African university students, with AI-supported learning and motivation loops.',points:['Gamified learning with XP, streaks and leaderboards.','Nova, an AI tutor powered by Claude, for personalised learning support.','Freemium subscription direction with Telecel Mobile Money integration.','Designed with low-bandwidth accessibility and rapid deployment in mind.'],links:[]},
-      kingdompower:{kicker:'02 / AI-powered LMS · Founder & Admin · 2024–Present',title:'Kingdom Power Smart Campus System',description:'An AI-supported learning management experience for the University of Cape Coast ecosystem, planned around the needs of students, lecturers and administrators.',points:['Role-based dashboards and learning workflows.','Claude AI support for course content generation and tutoring.','Supabase-backed data and real-time subscriptions, with local fallback storage.','Netlify deployment workflows and Telecel MoMo payment flows described in the project CV.'],links:[]},
+      edunova:{kicker:'01 / EdTech · Founder & CEO · 2024–Present',title:'EduNova',description:'EduNova is a gamified learning platform built around the idea that learning should feel clear, rewarding and personal. It is designed for African university students, with AI-supported learning and motivation loops.',points:['Gamified learning with XP, streaks and leaderboards.','Nova, an AI tutor powered by Claude, serving 30+ active students with 95%+ reported satisfaction.','Freemium subscription direction with Telecel Mobile Money integration.','Optimised a single-file, low-bandwidth deployment, reducing load times by 60%.'],links:[]},
+      kingdompower:{kicker:'02 / AI-powered LMS · Founder & Admin · 2024–Present',title:'Kingdom Power Smart Campus System',description:'An AI-supported learning management experience for the University of Cape Coast ecosystem, planned around the needs of students, lecturers and administrators.',points:['Role-based dashboards and learning workflows.','Claude AI support for course content generation and tutoring, with an estimated 50% reduction in manual lecturer content creation.','Supabase-backed data and real-time subscriptions, with local fallback storage.','Netlify deployment workflows and Telecel MoMo payment flows described in the project CV.'],links:[]},
       kingdomflow:{kicker:'03 / Community platform · KingdomFlow 2',title:'KingdomFlow',description:'A modern church and ministry operations platform intended to bring community administration and engagement into one connected workspace.',points:['Member, family, visitor, attendance and follow-up management.','Departments, ministries, groups, events, prayer requests and contributions.','Communication centre concepts spanning email, WhatsApp and lower-cost SMS workflows.','AI assistance and Google Workspace-connected experiences in the evolving product.'],links:[['Open KingdomFlow','https://kingdomflow.zite.so'],['GitHub project','https://github.com/degraftjohn2040-sudo/kingdomflow']]},
       creatorforge:{kicker:'04 / AI creative technology · 2026',title:'CreatorForge AI',description:'An AI-assisted content production workspace designed to help creators move from a single idea into multiple content formats.',points:['Dedicated scriptwriting, video, image and voice studios.','Thumbnail design, video editing and media library workflows.','Projects, brand kits, integrations and an AI copilot experience.','The connected GitHub source includes React, Firebase and Gemini AI dependencies.'],links:[]},
       queueless:{kicker:'05 / Queue management · 2026',title:'QueueLess',description:'A queue and service-request platform shaped around common campus service challenges, with separate experiences for students, staff and administrators.',points:['Student ticket creation and unique ticket-code workflows.','Staff review, approval and student notification journeys.','Administrative monitoring and service oversight.','Ticket lookup and downloadable ticket information were part of the intended feature set.'],links:[['Open QueueLess demo','https://queueless-8uwkht.v2.appdeploy.ai/']]},
