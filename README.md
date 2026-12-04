@@ -4,7 +4,9 @@ A cinematic, responsive single-page portfolio for John Degraft Otoo, a BSc Infor
 
 ## Website source
 
-- `index.html` — complete website source, including responsive layout, project detail dialogs, motion, accessibility support and the certificate gallery.
+- `index.html` — responsive portfolio source with project case studies, skills, accessibility support and the certificate gallery.
+- `John_Degraft_Otoo_CV.html` — print-ready CV page; use Print / Save as PDF to create a PDF copy.
+- `assets/jdo-mark.svg` — custom JDO favicon.
 - `assets/john-degraft-formal.webp` — formal portrait used in the hero.
 - `assets/john-degraft-casual.webp` — second portrait used in the about section.
 
@@ -29,7 +31,7 @@ The portfolio lists six credentials documented in the supplied CV:
 5. **Microsoft Office Access 2013 — Basic, Intermediate & Advanced** — Alison, December 2025; scores 86% / 94% / 86%.
 6. **ChatGPT as Your Assistant** — FreeCourse, May 2026; Credential ID 5bkn3mbmuz.
 
-Certificate details are transcribed from the supplied CV. Verification links and supporting documents are available on request; this repository does not contain scans of the individual certificates.
+Certificate details are transcribed from the supplied CV. Verification links and supporting documents are available on request; the portfolio does not claim to host original certificate scans.
 
 ## Selected impact recorded in the CV
 
@@ -43,6 +45,8 @@ Certificate details are transcribed from the supplied CV. Verification links and
 
 This is a static website. Vercel can deploy it directly from the repository. The project illustrations in the work section are CSS-built visualisations for storytelling and are not presented as product screenshots.
 
-## Accessibility and performance
+## Portfolio experience
 
-The page uses responsive type, readable body copy, visible focus states, keyboard-operable project dialogs, reduced-motion support, and lightweight CSS animation. No private keys or API secrets are included.
+The site includes a CV page with browser print-to-PDF support, project case-study dialogs with role/status/technology metadata, grouped technical skills, selected impact figures, responsive layouts, keyboard focus styles, a skip link, reduced-motion support, structured Person metadata, and a custom favicon. Project statuses are labelled so shipped products, public applications, academic work and concepts are not presented as equivalent. No testimonials or certificate scans are fabricated.
+
+No private keys or API secrets are included.
