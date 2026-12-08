@@ -260,7 +260,12 @@ ul, ol { list-style: none; }
 .case-meta dd { font-weight: 500; }
 .case-desc { font-size: 1.125rem; color: var(--muted); }
 .case-sub { font-family: var(--font-body); font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: -.5rem; }
+.case-section { display: grid; gap: .75rem; }
 .case-points { display: grid; gap: .9rem; }
+.case-steps { counter-reset: case-step; }
+.case-steps li { counter-increment: case-step; }
+.case-points.case-steps li::before { content: counter(case-step, decimal-leading-zero); width: auto; height: auto; top: .05em; background: none; color: var(--gold); font-family: var(--font-display); font-weight: 700; font-size: .82rem; letter-spacing: .04em; }
+.case-section + .case-section { padding-top: 1.15rem; border-top: 1px solid var(--line); }
 .case-stack { display: grid; gap: 1rem; }
 .case-stack .case-sub { margin-bottom: 0; }
 .case-stack[hidden] { display: none; }
