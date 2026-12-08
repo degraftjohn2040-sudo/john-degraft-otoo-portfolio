@@ -20,6 +20,21 @@ A responsive, cinematic 2027 portfolio for John Degraft Otoo, a Level 300 BSc In
 - Study Group Leader, Kingdom Power Group Studies.
 - Setup Team Leader, Miracle City Church International, UCC Campus, Cape Coast.
 
+## Project case studies
+
+The website's project dialogs now document four things for each project: the user workflow, my contribution, engineering decisions, and the tools used. Status labels distinguish live applications, public demonstrations, concepts, coursework and early repositories.
+
+- **EduNova** — live learning product; student study journey, AI tutor integration, progress mechanics and payment workflow.
+- **Kingdom Power Smart Campus System** — learning platform; role-based student, lecturer and administrator experiences, PostgreSQL/Supabase data and connectivity fallback decisions.
+- **KingdomFlow** — live community workspace; membership and ministry operations, with communication delivery work clearly marked as in progress.
+- **QueueLess** — public demonstration build; ticket request, unique-code lookup, staff review and administrator oversight.
+- **MCCI Connect** — live web application; member onboarding, with Android/backend parity explicitly marked as still in progress.
+- **Penda** — Black Tech team project; five-person team leadership and hostel discovery/booking scope, labelled in development.
+- **UCC Graph Navigator** — Group 25 academic project; campus graph modelling, traversal and shortest-path concepts.
+- **CreatorForge AI** and **Hospital Patient Management System** — shown as early exploration / repository work, not released products.
+
+The case studies intentionally avoid claiming that a planned feature is already shipped. Where no public demo or repository link is available, the site does not invent one.
+
 ## Certifications and professional development
 
 The portfolio lists seven credentials documented in the supplied CV and the newly supplied certificate:
