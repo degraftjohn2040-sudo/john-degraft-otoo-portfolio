@@ -57,7 +57,11 @@ Certificate details are transcribed from the supplied CV. Credential names, date
 - Six peer study groups organized.
 - PDF exam-preparation guides for four core courses shared with 30+ students.
 
-## 2027 update\n\nThe latest portfolio update adds the OMCP Backend PHP Developer credential dated 4 December 2026, updates the profile to Level 300, and refreshes the linked print-ready CV. The original certificate is included as the final page of the downloadable CV portfolio pack.\n\n## Deployment
+## 2027 update
+
+The latest portfolio update adds the OMCP Backend PHP Developer credential dated 4 December 2026, updates the profile to Level 300, and refreshes the linked print-ready CV. The original certificate is included as the final page of the downloadable CV portfolio pack.
+
+## Deployment
 
 This is a static website. Vercel can deploy it directly from the repository. The project illustrations in the work section are CSS-built visualisations for storytelling and are not presented as product screenshots.
 
